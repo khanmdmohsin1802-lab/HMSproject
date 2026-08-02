@@ -1,0 +1,132 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Roboto', Helvetica, Arial, sans-serif;
+    background-color: #f5f6f8;
+    color: #333;
+    min-height: 100vh;
+}
+
+/* Header Styles */
+.top-header {
+    background-color: #1d263b; /* Dark blue background */
+    color: #ffffff;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    text-align: center;
+}
+
+.header-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.main-title {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+}
+
+.sub-title {
+    font-size: 14px;
+    color: #d1d5db;
+    font-weight: 400;
+}
+
+.exit-btn {
+    position: absolute;
+    right: 30px;
+    background-color: #f44336;
+    color: white;
+    border: none;
+    padding: 6px 18px;
+    font-size: 13px;
+    font-weight: 500;
+    border-radius: 4px;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.exit-btn:hover {
+    background-color: #d32f2f;
+}
+
+.accent-line {
+    height: 4px;
+    background-color: #f1b32b; /* Yellow accent */
+    width: 100%;
+}
+
+/* Main Container */
+.main-container {
+    padding: 20px 30px;
+    max-width: 320px; /* Limit width to look like a single column in a 5-column grid */
+    margin: 0; /* Keep it left aligned as in the image or auto for center. Let's do a margin-left to match image flow */
+    margin-left: 20px;
+}
+
+/* Column Styles */
+.column {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.column-header {
+    text-align: center;
+    font-weight: 700;
+    font-size: 14px;
+    color: white;
+    padding: 10px;
+    text-transform: uppercase;
+}
+
+.master-entry {
+    background-color: #2b66d1; /* Blue column header */
+}
+
+/* Card Styles */
+.card-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.card {
+    display: block;
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    padding: 16px;
+    text-decoration: none;
+    color: inherit;
+    transition: box-shadow 0.2s ease, transform 0.1s ease;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.card:hover {
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transform: translateY(-1px);
+    border-color: #d1d5db;
+}
+
+.card-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 4px;
+}
+
+.card-subtitle {
+    font-size: 12px;
+    color: #6b7280;
+    font-weight: 400;
+}
