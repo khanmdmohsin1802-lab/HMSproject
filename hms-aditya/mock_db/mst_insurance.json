@@ -1,0 +1,17 @@
+[
+  {
+    "insurance_id": 1,
+    "provider_name": "Star Health and Allied Insurance",
+    "policy_type": "Medi-Classic Individual"
+  },
+  {
+    "insurance_id": 2,
+    "provider_name": "New India Assurance",
+    "policy_type": "Floater Mediclaim Policy"
+  },
+  {
+    "insurance_id": 3,
+    "provider_name": "United India Insurance",
+    "policy_type": "Family Health Optima"
+  }
+]

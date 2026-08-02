@@ -1,0 +1,38 @@
+Table Name,Column Name,Data Type,Constraints,Description
+trn_appointment,appointment_id,BIGINT,PK,Appointment identifier
+trn_appointment,patient_id,BIGINT,FK,Patient reference
+trn_appointment,doctor_id,BIGINT,FK,Doctor reference
+trn_appointment,appointment_datetime,DATETIME,NOT NULL,Appointment date/time
+trn_appointment,status,VARCHAR(20),NOT NULL,Booked/Completed/Cancelled
+trn_opd_visit,opd_visit_id,BIGINT,PK,OPD visit identifier
+trn_opd_visit,appointment_id,BIGINT,FK,Appointment reference
+trn_opd_visit,chief_complaint,TEXT,,Patient complaint
+trn_opd_visit,diagnosis,TEXT,,Doctor diagnosis
+trn_opd_visit,prescription_notes,TEXT,,Prescription notes
+trn_ipd_admission,admission_id,BIGINT,PK,Admission identifier
+trn_ipd_admission,patient_id,BIGINT,FK,Patient reference
+trn_ipd_admission,bed_id,BIGINT,FK,Allocated bed
+trn_ipd_admission,admission_date,DATETIME,NOT NULL,Admission date
+trn_ipd_admission,discharge_date,DATETIME,,Discharge date
+trn_lab_order,lab_order_id,BIGINT,PK,Lab order identifier
+trn_lab_order,patient_id,BIGINT,FK,Patient reference
+trn_lab_order,lab_test_id,BIGINT,FK,Lab test reference
+trn_lab_order,result_value,TEXT,,Result details
+trn_lab_order,order_status,VARCHAR(20),,Pending/Completed
+trn_pharmacy_sale,sale_id,BIGINT,PK,Sale identifier
+trn_pharmacy_sale,patient_id,BIGINT,FK,Patient reference
+trn_pharmacy_sale,sale_date,DATETIME,NOT NULL,Sale date
+trn_pharmacy_sale,total_amount,"DECIMAL(12,2)",NOT NULL,Invoice amount
+trn_billing,bill_id,BIGINT,PK,Bill identifier
+trn_billing,patient_id,BIGINT,FK,Patient reference
+trn_billing,bill_date,DATETIME,NOT NULL,Bill date
+trn_billing,gross_amount,"DECIMAL(12,2)",,Gross amount
+trn_billing,net_amount,"DECIMAL(12,2)",,Payable amount
+trn_payment,payment_id,BIGINT,PK,Payment identifier
+trn_payment,bill_id,BIGINT,FK,Billing reference
+trn_payment,payment_mode,VARCHAR(30),,Cash/Card/UPI
+trn_payment,amount_paid,"DECIMAL(12,2)",NOT NULL,Paid amount
+trn_inventory_stock,stock_txn_id,BIGINT,PK,Inventory transaction
+trn_inventory_stock,medicine_id,BIGINT,FK,Medicine reference
+trn_inventory_stock,txn_type,VARCHAR(20),,IN/OUT
+trn_inventory_stock,quantity,INT,NOT NULL,Transaction quantity

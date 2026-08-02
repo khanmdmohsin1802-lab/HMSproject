@@ -1,0 +1,20 @@
+[
+  {
+    "patient_id": 1,
+    "uhid": "HMS/2026/000001",
+    "first_name": "Rahul",
+    "last_name": "Sharma",
+    "gender": "Male",
+    "dob": "1985-03-15",
+    "mobile_no": "9876543210",
+    "email": "rahul.sharma@email.com",
+    "blood_group": "B+",
+    "address": "12, Andheri West",
+    "city": "Mumbai",
+    "state": "Maharashtra",
+    "pincode": "400058",
+    "emergency_contact_name": "Sunita Sharma",
+    "emergency_contact_no": "9765432109",
+    "status": "Active"
+  }
+]

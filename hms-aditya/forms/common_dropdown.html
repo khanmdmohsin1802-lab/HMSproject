@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Common Dropdown LOV Master</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    body {
+        margin: 0;
+        background: #EBF0F7;
+        font-family: 'Helvetica', 'Arial', sans-serif;
+        color: #1e1b4b;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        padding: 40px 20px;
+        box-sizing: border-box;
+    }
+    
+    #outerbox {
+        width: 100%;
+        max-width: 700px;
+        background: white;
+        margin: 0 auto;
+        padding: 40px;
+        border-radius: 16px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.01);
+        box-sizing: border-box;
+    }
+    
+    #page {
+        width: 100%;
+        max-width: 700px;
+        margin: 0 auto;
+    }
+    
+    #mainHeading {
+        background-color: #7c3aed;
+        color: white;
+        width: fit-content;
+        padding: 12px 32px;
+        margin: 0 auto 10px auto;
+        text-align: center;
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        border-radius: 8px;
+        box-shadow: 0 10px 20px rgba(124, 58, 237, 0.2);
+    }
+    
+    #subHeading {
+        width: fit-content;
+        background-color: #6d28d9;
+        color: white;
+        margin: 0 auto 25px auto;
+        text-align: center;
+        padding: 8px 24px;
+        font-weight: 600;
+        font-size: 16px;
+        border-radius: 8px;
+        box-shadow: 0 8px 16px rgba(109, 40, 217, 0.15);
+    }
+
+    #formbox {
+        width: 100%;
+        max-width: 520px;
+        margin: auto;
+        padding: 15px 0 0 0;
+    }
+    
+    .row {
+        margin-bottom: 24px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .input-row-container {
+        display: flex;
+        align-items: center;
+        width: 100%;
+    }
+    
+    label {
+        display: inline-block;
+        width: 150px;
+        flex-shrink: 0;
+        font-weight: 600;
+        color: #1e1b4b;
+        font-size: 14px;
+    }
+    
+    input {
+        padding: 10px 14px;
+        font-size: 14px;
+        border-radius: 8px;
+        border: 1.5px solid #cbd5e1;
+        background: #ffffff;
+        color: #1e1b4b;
+        flex: 1;
+        box-sizing: border-box;
+        font-family: 'Helvetica', 'Arial', sans-serif;
+        transition: all 0.25s ease;
+    }
+    
+    input:focus {
+        outline: none;
+        background: #ffffff;
+        border-color: #3b82f6;
+        box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+    }
+
+    input.error-border {
+        border-color: #f43f5e !important;
+        background-color: #fff1f2 !important;
+        box-shadow: 0 0 0 4px rgba(244, 63, 94, 0.15) !important;
+    }
+
+    #modeButton {
+        padding: 10px 16px;
+        background-color: #f1f5f9;
+        color: #64748b;
+        border: 1.5px solid #cbd5e1;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 14px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        margin-left: 10px;
+    }
+    
+    #modeButton:hover {
+        background-color: #e2e8f0;
+    }
+    
+    #buttonBox {
+        margin-top: 35px;
+        text-align: center;
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+    }
+    
+    #buttonBox button {
+        padding: 12px 28px;
+        border: none;
+        color: white;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 14px;
+        cursor: pointer;
+        transition: all 0.25s ease;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    #saveBtn {
+        background-color: #22c55e;
+    }
+    
+    #saveBtn:hover {
+        background-color: #16a34a;
+    }
+    
+    #prevBtn, #nextBtn {
+        background-color: #6d28d9;
+        font-size: 18px !important;
+        padding: 12px 24px !important;
+    }
+    
+    #prevBtn:hover, #nextBtn:hover {
+        background-color: #5b21b6;
+    }
+    
+    #exitBtn {
+        background-color: #ef4444;
+    }
+    
+    #exitBtn:hover {
+        background-color: #dc2626;
+    }
+    
+    .star {
+        color: #ef4444;
+        font-weight: 700;
+        margin-left: 2px;
+    }
+
+    .smallMsg {
+        color: #f43f5e;
+        font-size: 12px;
+        font-weight: 500;
+        margin-top: 4px;
+        margin-left: 150px;
+        min-height: 16px;
+    }
+
+    #msg {
+        display: none;
+        width: 100%;
+        max-width: 400px;
+        margin: 0 auto 20px auto;
+        text-align: center;
+        font-size: 14px;
+        font-weight: 600;
+        box-sizing: border-box;
+        transition: all 0.3s ease;
+    }
+
+    #msg.msg-success {
+        display: block !important;
+        color: #16a34a;
+    }
+
+    #msg.msg-error {
+        display: block !important;
+        color: #dc2626;
+    }
+  </style>
+</head>
+<body>
+
+<div id="outerbox">
+  <div id="page">
+    <div id="mainHeading">Hospital Management System</div>
+    <div id="subHeading">Common Dropdown LOV Master</div>
+    
+    <p id="msg"></p>
+    
+    <div id="formbox">
+      <div class="row">
+        <div class="input-row-container">
+          <label for="fieldName">Field Name<span class="star">*</span>:</label>
+          <input type="text" id="fieldName" placeholder="e.g., Gender">
+          <button type="button" id="modeButton" onclick="mode_change()">Find</button>
+        </div>
+        <div id="fieldMsg" class="smallMsg"></div>
+      </div>
+      
+      <div class="row">
+        <div class="input-row-container">
+          <label for="optionValue">Option Value<span class="star">*</span>:</label>
+          <input type="text" id="optionValue" placeholder="e.g., Male">
+        </div>
+        <div id="optionMsg" class="smallMsg"></div>
+      </div>
+      
+      <div class="row">
+        <div class="input-row-container">
+          <label for="status">Status<span class="star">*</span>:</label>
+          <input type="text" id="status" placeholder="Active / Inactive" value="Active">
+        </div>
+        <div id="statusMsg" class="smallMsg"></div>
+      </div>
+    </div>
+    
+    <div id="buttonBox">
+      <button type="button" id="saveBtn" onclick="save_data()">Save</button>
+      <button type="button" id="prevBtn" onclick="previous_data()">&lt;</button>
+      <button type="button" id="nextBtn" onclick="next_data()">&gt;</button>
+      <button type="button" id="exitBtn" onclick="exit_page()">Exit</button>
+    </div>
+  </div>
+</div>
+
+<script src="common_dropdown.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+[
+  {
+    "stock_txn_id": 1,
+    "medicine_id": 1,
+    "txn_type": "IN",
+    "quantity": 100
+  },
+  {
+    "stock_txn_id": 2,
+    "medicine_id": 2,
+    "txn_type": "IN",
+    "quantity": 50
+  },
+  {
+    "stock_txn_id": 3,
+    "medicine_id": 1,
+    "txn_type": "OUT",
+    "quantity": 10
+  }
+]

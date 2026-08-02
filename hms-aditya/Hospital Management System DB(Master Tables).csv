@@ -1,0 +1,42 @@
+Table Name,Column Name,Data Type,Constraints,Description
+mst_patient,patient_id,BIGINT,"PK, AUTO_INCREMENT",Unique patient identifier
+mst_patient,uhid,VARCHAR(20),"UNIQUE, NOT NULL",Hospital UHID number
+mst_patient,first_name,VARCHAR(100),NOT NULL,Patient first name
+mst_patient,last_name,VARCHAR(100),,Patient last name
+mst_patient,gender,ENUM,NOT NULL,Male/Female/Other
+mst_patient,dob,DATE,NOT NULL,Date of birth
+mst_patient,mobile_no,VARCHAR(15),NOT NULL,Patient mobile number
+mst_patient,email,VARCHAR(150),,Patient email
+mst_patient,blood_group,VARCHAR(5),,Blood group
+mst_patient,created_at,DATETIME,NOT NULL,Record creation timestamp
+mst_doctor,doctor_id,BIGINT,"PK, AUTO_INCREMENT",Doctor identifier
+mst_doctor,doctor_code,VARCHAR(20),UNIQUE,Doctor code
+mst_doctor,doctor_name,VARCHAR(200),NOT NULL,Doctor full name
+mst_doctor,department_id,BIGINT,FK,Department reference
+mst_doctor,specialization,VARCHAR(150),,Medical specialization
+mst_doctor,consultation_fee,"DECIMAL(10,2)",,Consultation fee
+mst_doctor,status,BOOLEAN,DEFAULT 1,Active/Inactive
+mst_department,department_id,BIGINT,PK,Department identifier
+mst_department,department_name,VARCHAR(150),UNIQUE,Department name
+mst_department,description,TEXT,,Department description
+mst_staff,staff_id,BIGINT,PK,Staff identifier
+mst_staff,staff_name,VARCHAR(200),NOT NULL,Staff name
+mst_staff,role_id,BIGINT,FK,Role reference
+mst_staff,mobile_no,VARCHAR(15),,Contact number
+mst_role,role_id,BIGINT,PK,Role identifier
+mst_role,role_name,VARCHAR(100),UNIQUE,Role name
+mst_role,description,TEXT,,Role description
+mst_bed,bed_id,BIGINT,PK,Bed identifier
+mst_bed,ward_name,VARCHAR(100),NOT NULL,Ward name
+mst_bed,bed_number,VARCHAR(20),UNIQUE,Bed number
+mst_bed,bed_type,VARCHAR(50),,General/ICU/etc
+mst_medicine,medicine_id,BIGINT,PK,Medicine identifier
+mst_medicine,medicine_name,VARCHAR(200),NOT NULL,Medicine name
+mst_medicine,unit_price,"DECIMAL(10,2)",,Unit selling price
+mst_medicine,reorder_level,INT,,Minimum stock level
+mst_lab_test,lab_test_id,BIGINT,PK,Lab test identifier
+mst_lab_test,test_name,VARCHAR(200),NOT NULL,Test name
+mst_lab_test,test_fee,"DECIMAL(10,2)",,Test charges
+mst_insurance,insurance_id,BIGINT,PK,Insurance provider identifier
+mst_insurance,provider_name,VARCHAR(200),NOT NULL,Insurance company name
+mst_insurance,policy_type,VARCHAR(100),,Policy category

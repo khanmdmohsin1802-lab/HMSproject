@@ -1,0 +1,18 @@
+{
+  "name": "form_backend",
+  "version": "1.0.0",
+  "description": "HMS Master Bed ward Form",
+  "license": "ISC",
+  "author": "Sumit Jadhav",
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "oracledb": "^7.0.0"
+  }
+}

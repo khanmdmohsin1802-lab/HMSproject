@@ -1,0 +1,37 @@
+[
+  {
+    "role_id": 1,
+    "role_name": "Admin",
+    "description": "System Administrator with full access"
+  },
+  {
+    "role_id": 2,
+    "role_name": "Doctor",
+    "description": "Clinical Doctor role"
+  },
+  {
+    "role_id": 3,
+    "role_name": "Nurse",
+    "description": "Nursing staff role"
+  },
+  {
+    "role_id": 4,
+    "role_name": "Pharmacist",
+    "description": "Pharmacy and dispensing staff"
+  },
+  {
+    "role_id": 5,
+    "role_name": "Lab Technician",
+    "description": "Laboratory testing and reporting staff"
+  },
+  {
+    "role_id": 6,
+    "role_name": "Receptionist",
+    "description": "Front desk and patient registration"
+  },
+  {
+    "role_id": 7,
+    "role_name": "Billing Executive",
+    "description": "Billing, invoicing and payment processing"
+  }
+]

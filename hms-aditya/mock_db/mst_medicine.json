@@ -1,0 +1,62 @@
+[
+  {
+    "medicine_id": 1,
+    "medicine_name": "Crocin 500mg",
+    "generic_name": "Paracetamol",
+    "category": "Analgesic / Antipyretic",
+    "unit_of_meas": "Tablet",
+    "unit_price": 2.50,
+    "current_stock": 500,
+    "reorder_level": 50,
+    "manufacturer": "GSK India",
+    "status": "Active"
+  },
+  {
+    "medicine_id": 2,
+    "medicine_name": "Mox 250mg",
+    "generic_name": "Amoxicillin",
+    "category": "Antibiotic",
+    "unit_of_meas": "Capsule",
+    "unit_price": 8.00,
+    "current_stock": 200,
+    "reorder_level": 30,
+    "manufacturer": "Ranbaxy",
+    "status": "Active"
+  },
+  {
+    "medicine_id": 3,
+    "medicine_name": "Omez 20mg",
+    "generic_name": "Omeprazole",
+    "category": "Antacid / PPI",
+    "unit_of_meas": "Capsule",
+    "unit_price": 5.00,
+    "current_stock": 300,
+    "reorder_level": 50,
+    "manufacturer": "Dr. Reddy's",
+    "status": "Active"
+  },
+  {
+    "medicine_id": 4,
+    "medicine_name": "Glycomet 500mg",
+    "generic_name": "Metformin HCl",
+    "category": "Antidiabetic",
+    "unit_of_meas": "Tablet",
+    "unit_price": 3.50,
+    "current_stock": 400,
+    "reorder_level": 50,
+    "manufacturer": "USV Pvt. Ltd.",
+    "status": "Active"
+  },
+  {
+    "medicine_id": 5,
+    "medicine_name": "Brufen 400mg",
+    "generic_name": "Ibuprofen",
+    "category": "NSAID / Anti-inflammatory",
+    "unit_of_meas": "Tablet",
+    "unit_price": 4.00,
+    "current_stock": 25,
+    "reorder_level": 30,
+    "manufacturer": "Abbott India",
+    "status": "Active"
+  }
+]

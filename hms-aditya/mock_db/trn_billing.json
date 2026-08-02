@@ -1,0 +1,23 @@
+[
+  {
+    "bill_id": 1,
+    "patient_id": 1,
+    "bill_date": "2026-08-01",
+    "gross_amount": 500.00,
+    "net_amount": 450.00
+  },
+  {
+    "bill_id": 2,
+    "patient_id": 2,
+    "bill_date": "2026-08-02",
+    "gross_amount": 200.00,
+    "net_amount": 200.00
+  },
+  {
+    "bill_id": 3,
+    "patient_id": 3,
+    "bill_date": "2026-07-31",
+    "gross_amount": 1200.00,
+    "net_amount": 1000.00
+  }
+]

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Master Entry — Hospital Management System</title>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="container">
+        
+        <header class="header-section">
+            <h1 class="main-badge">Hospital Management System</h1>
+            <div class="sub-badge">Staff Master Entry</div>
+            <div id="statusMessage" class="status-bar">Ready to add a new staff member.</div>
+        </header>
+
+       
+        <section class="form-card staff-form-card">
+            <form id="staffMasterForm" onsubmit="return false;">
+                
+                <!-- Row 1: Staff ID (Left) & Staff Name + Find/New Toggle (Right) -->
+                <div class="form-group">
+                    <label class="form-label" for="staff_id">
+                        Staff ID <span class="help-badge" title="Staff ID: Unique numeric ID. In Find mode, type an ID to search.">i</span> :
+                    </label>
+                    <div class="input-col">
+                        <div class="input-wrapper">
+                            <input type="text" id="staff_id" name="staff_id" class="input-greyed" readonly disabled autocomplete="off">
+                            <div class="segmented-toggle">
+                                <button type="button" id="btnModeFind" class="seg-btn">Find</button>
+                                <button type="button" id="btnModeNew" class="seg-btn active">New</button>
+                            </div>
+                           
+                            <div id="lookupDropdown" class="lookup-dropdown"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="staff_name">
+                        Staff Name <span class="required-asterisk">*</span> :
+                    </label>
+                    <div class="input-col">
+                        <div class="input-wrapper">
+                            <input type="text" id="staff_name" name="staff_name" required maxlength="200" autocomplete="off">
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="form-group">
+                    <label class="form-label" for="role_id">
+                        Role <span class="required-asterisk">*</span> <span class="help-badge" title="Role: Select the staff member's designated role from the Role Master LOV table.">i</span> :
+                    </label>
+                    <div class="input-col">
+                        <div class="input-wrapper">
+                            <select id="role_id" name="role_id" required>
+                                <option value="" disabled selected hidden></option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="mobile_no">
+                        Mobile No. :
+                    </label>
+                    <div class="input-col">
+                        <div class="input-wrapper">
+                            <input type="text" id="mobile_no" name="mobile_no" maxlength="15" autocomplete="off">
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="form-group">
+                    <label class="form-label" for="status">
+                        Status <span class="required-asterisk">*</span> :
+                    </label>
+                    <div class="input-col">
+                        <div class="input-wrapper">
+                            <select id="status" name="status" required>
+                                <!-- Dynamically populated from LOV table without dummy select prompt -->
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+            </form>
+        </section>
+
+        
+        <footer class="action-bar">
+            <button type="button" id="btnSave" class="btn btn-save">Save</button>
+            <button type="button" id="btnPrevious" class="btn btn-nav">Previous</button>
+            <button type="button" id="btnNext" class="btn btn-nav">Next</button>
+            <button type="button" id="btnExit" class="btn btn-exit">Exit</button>
+        </footer>
+    </main>
+
+    
+    <div id="exitModal" class="modal-overlay">
+        <div class="modal-box">
+            <h3 class="modal-title">Confirm Exit</h3>
+            <p class="modal-desc">Do you really want to exit? Clicking Yes will reset and refresh all form fields.</p>
+            <div class="modal-actions">
+                <button type="button" id="btnExitYes" class="btn btn-save">YES</button>
+                <button type="button" id="btnExitNo" class="btn btn-exit">NO</button>
+            </div>
+        </div>
+    </div>
+
+    
+    <div id="helpModal" class="modal-overlay">
+        <div class="modal-box-cream">
+            <p id="helpModalMessage" class="modal-desc" style="color: #1f2937; font-weight: 600; font-size: 1.05rem; margin-bottom: 24px;"></p>
+            <div class="modal-actions">
+                <button type="button" id="btnHelpOk" class="btn-modal-purple">OK</button>
+            </div>
+        </div>
+    </div>
+
+    
+    <div id="unsavedModal" class="modal-overlay">
+        <div class="modal-box">
+            <h3 class="modal-title">Unsaved Changes</h3>
+            <p class="modal-desc">You have unsaved changes. Would you like to save them before continuing?</p>
+            <div class="modal-actions">
+                <button type="button" id="btnUnsavedSave" class="btn btn-save">YES</button>
+                <button type="button" id="btnUnsavedDiscard" class="btn btn-exit">NO</button>
+                <button type="button" id="btnUnsavedCancel" class="btn btn-nav">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    
+    <div id="alertModal" class="modal-overlay">
+        <div class="modal-box">
+            <h3 id="alertModalTitle" class="modal-title">Notice</h3>
+            <p id="alertModalMessage" class="modal-desc"></p>
+            <div class="modal-actions">
+                <button type="button" id="btnAlertOk" class="btn-modal-purple">OK</button>
+            </div>
+        </div>
+    </div>
+
+   
+    <script src="api.js"></script>
+    <script src="staff_master.js"></script>
+</body>
+</html>

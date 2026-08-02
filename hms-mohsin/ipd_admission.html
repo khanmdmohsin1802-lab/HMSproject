@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPD Admission Entry — Hospital Management System</title>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="container">
+        
+        <header class="header-section">
+            <h1 class="main-badge">Hospital Management System</h1>
+            <div class="sub-badge">IPD Admission Transaction Entry</div>
+            <div id="statusMessage" class="status-bar">Ready to admit a new patient.</div>
+        </header>
+
+        
+        <section class="form-card admission-form-card">
+            <form id="ipdAdmissionForm" onsubmit="return false;">
+                
+                
+                <div class="form-group">
+                    <label class="form-label" for="admission_id">
+                        Admission ID <span class="help-badge" title="Auto-generated record ID upon saving. In Find mode, type to search by ID, Patient, or Bed.">i</span> :
+                    </label>
+                    <div class="input-col">
+                        <div class="input-wrapper">
+                            <input type="text" id="admission_id" name="admission_id" class="input-greyed" readonly disabled autocomplete="off">
+                            <div class="segmented-toggle">
+                                <button type="button" id="btnModeFind" class="seg-btn">Find</button>
+                                <button type="button" id="btnModeNew" class="seg-btn active">New</button>
+                            </div>
+                            <!-- Suggestion dropdown list for Find lookup by ID/Name/Bed -->
+                            <div id="lookupDropdown" class="lookup-dropdown"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="patient_id">
+                        Patient <span class="required-asterisk">*</span> <span class="help-badge" title="Select the patient being admitted from active Patient records.">i</span> :
+                    </label>
+                    <div class="input-col">
+                        <div class="input-wrapper">
+                            <select id="patient_id" name="patient_id" required>
+                                <option value="" disabled selected hidden></option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="bed_id">
+                        Allocated Bed <span class="required-asterisk">*</span> <span class="help-badge" title="Select an available ward bed (Bed Type — Bed Number).">i</span> :
+                    </label>
+                    <div class="input-col">
+                        <div class="input-wrapper">
+                            <select id="bed_id" name="bed_id" required>
+                                <option value="" disabled selected hidden></option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="status">
+                        Admission Status <span class="required-asterisk">*</span> <span class="help-badge" title="Current admission status (Admitted, Discharged, Transferred, or Cancelled).">i</span> :
+                    </label>
+                    <div class="input-col">
+                        <div class="input-wrapper">
+                            <select id="status" name="status" required>
+                                <option value="Admitted" selected>Admitted</option>
+                                <option value="Discharged">Discharged</option>
+                                <option value="Transferred">Transferred</option>
+                                <option value="Cancelled">Cancelled</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="admission_date">
+                        Admission Date <span class="required-asterisk">*</span> <span class="help-badge" title="Date when the patient was admitted to the hospital ward.">i</span> :
+                    </label>
+                    <div class="input-col">
+                        <div class="input-wrapper">
+                            <input type="date" id="admission_date" name="admission_date" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="discharge_date">
+                        Discharge Date <span class="help-badge" title="Date when the patient is discharged (leave blank if currently admitted).">i</span> :
+                    </label>
+                    <div class="input-col">
+                        <div class="input-wrapper">
+                            <input type="date" id="discharge_date" name="discharge_date">
+                        </div>
+                    </div>
+                </div>
+
+            </form>
+        </section>
+
+        <footer class="action-bar">
+            <button type="button" id="btnSave" class="btn btn-save">Save</button>
+            <div class="nav-buttons-group">
+                <button type="button" id="btnPrevious" class="btn btn-nav" disabled>Previous</button>
+                <button type="button" id="btnNext" class="btn btn-nav" disabled>Next</button>
+            </div>
+            <button type="button" id="btnExit" class="btn btn-exit">Exit</button>
+        </footer>
+    </main>
+
+    <div id="exitModal" class="modal-overlay">
+        <div class="modal-box">
+            <h3 class="modal-title">Confirm Exit</h3>
+            <p class="modal-desc">Do you really want to exit and return to Doctor Master?</p>
+            <div class="modal-actions">
+                <button type="button" id="btnExitYes" class="btn btn-save">YES</button>
+                <button type="button" id="btnExitNo" class="btn btn-exit">NO</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="helpModal" class="modal-overlay">
+        <div class="modal-box-cream">
+            <p id="helpModalMessage" class="modal-desc" style="color: #1f2937; font-weight: 600; font-size: 1.05rem; margin-bottom: 24px;"></p>
+            <div class="modal-actions">
+                <button type="button" id="btnHelpOk" class="btn-modal-purple">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="unsavedModal" class="modal-overlay">
+        <div class="modal-box">
+            <h3 class="modal-title">Unsaved Changes</h3>
+            <p class="modal-desc">You have unsaved changes. Would you like to save them before continuing?</p>
+            <div class="modal-actions">
+                <button type="button" id="btnUnsavedSave" class="btn btn-save">YES</button>
+                <button type="button" id="btnUnsavedDiscard" class="btn btn-exit">NO</button>
+                <button type="button" id="btnUnsavedCancel" class="btn btn-nav">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="alertModal" class="modal-overlay">
+        <div class="modal-box">
+            <h3 id="alertModalTitle" class="modal-title">Notice</h3>
+            <p id="alertModalMessage" class="modal-desc"></p>
+            <div class="modal-actions">
+                <button type="button" id="btnAlertOk" class="btn-modal-purple">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="api.js"></script>
+    <script src="ipd_admission.js"></script>
+</body>
+</html>
