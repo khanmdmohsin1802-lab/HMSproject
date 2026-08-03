@@ -125,6 +125,7 @@ const suggestionBox = document.getElementById("wardSuggestions");
 wardInput.addEventListener("input", function () {
 
     const value = this.value.toLowerCase();
+    selectedWardId = null;
     suggestionBox.innerHTML = "";
     if (value === "") {
         suggestionBox.style.display = "none";
@@ -185,7 +186,12 @@ async function loadBedSuggestions() {
 
     }
 
-    const response = await fetch(`http://localhost:3000/beds/search?term=${term}`);
+    const response = await fetch(`http://localhost:3000/beds/search?term=${encodeURIComponent(term)}`);
+
+    if (!response.ok) {
+        document.getElementById("bedSuggestionBox").style.display = "none";
+        return;
+    }
 
     const beds = await response.json();
 
@@ -246,7 +252,12 @@ async function loadBedIdSuggestions() {
 
     }
 
-    const response = await fetch(`http://localhost:3000/beds/searchbyid?term=${term}`);
+    const response = await fetch(`http://localhost:3000/beds/searchbyid?term=${encodeURIComponent(term)}`);
+
+    if (!response.ok) {
+        document.getElementById("bidSuggestionBox").style.display = "none";
+        return;
+    }
     const beds = await response.json();
 
     const bidsuggestionBox = document.getElementById("bidSuggestionBox");
@@ -329,7 +340,7 @@ function setNewMode() {
     document.getElementById("updateBtn").style.display = "none";
     const findBtn = document.getElementById("findBtn");
     const newBtn = document.getElementById("newBtn");
-    newBtn.style.background = "linear-gradient(90deg, #6a4df5, #7f59ff)";
+    newBtn.style.background = "#7c3aed";
     newBtn.style.color = "white";
     findBtn.style.background = "white";
     findBtn.style.color = "black";
@@ -344,7 +355,7 @@ function setEditMode() {
     document.getElementById("updateBtn").style.display = "inline-block";
     const findBtn = document.getElementById("findBtn");
     const newBtn = document.getElementById("newBtn");
-    findBtn.style.background = "linear-gradient(90deg, #6a4df5, #7f59ff)";
+    findBtn.style.background = "#7c3aed";
     findBtn.style.color = "white";
     newBtn.style.background = "white";
     newBtn.style.color = "black";
@@ -428,6 +439,12 @@ document.getElementById("bedForm").addEventListener("submit", async function (e)
 
     if (wardName === "") {
         showValidationMessage("Please Enter Ward Name.");
+        document.getElementById("wardName").focus();
+        return;
+    }
+
+    if (!selectedWardId) {
+        showValidationMessage("Please select a ward from the suggestions.");
         document.getElementById("wardName").focus();
         return;
     }
@@ -588,6 +605,10 @@ async function updateBed() {
         showMessage("No bed Id.", "error");
         return;
 
+    }
+    if (!selectedWardId) {
+        showMessage("Please select a ward from the suggestions.", "error");
+        return false;
     }
     if (isDirty === false) {
         showMessage("Update The entry, First", "error");

@@ -16,9 +16,7 @@ async function getBedTypes(req, res) {
              AND is_active = 'Y'
              ORDER BY lov_value`,
             [],
-            {
-                outFormat: oracledb.OUT_FORMAT_OBJECT
-            }
+            { outFormat: oracledb.OUT_FORMAT_OBJECT }
         );
 
         res.json(result.rows);
@@ -28,398 +26,183 @@ async function getBedTypes(req, res) {
         console.error(err);
 
         res.status(500).json({
+
+            // message: err.message
             message: err.message
+
         });
 
     } finally {
 
         if (connection)
             await connection.close();
+
     }
 
 }
 
 async function getWardTypes(req, res) {
-
     let connection;
 
     try {
-
         connection = await getConnection();
-
         const result = await connection.execute(
-            `SELECT ward_id,ward_name
+            `SELECT ward_id, ward_name
              FROM mst_ward
-             WHERE is_active = 'Y'
              ORDER BY ward_name`,
             [],
-            {
-                outFormat: oracledb.OUT_FORMAT_OBJECT
-            }
+            { outFormat: oracledb.OUT_FORMAT_OBJECT }
         );
-        // console.log(result);
         res.json(result.rows);
-
     } catch (err) {
         console.error(err);
-
-        res.status(500).json({
-            message: err.message
-        });
-
+        res.status(500).json({ message: err.message });
     } finally {
-
-        if (connection)
-            await connection.close();
+        if (connection) await connection.close();
     }
-
 }
 
 async function addBed(req, res) {
     const { ward_id, bed_number, bed_type } = req.body;
-
     let connection;
 
     try {
-
+        if (!ward_id || !bed_number || !bed_type || bed_number.trim().length > 20) {
+            return res.status(400).json({ message: "Enter a Bed Number of up to 20 characters." });
+        }
         connection = await getConnection();
-
-
         const wardInfo = await connection.execute(
-
-            `SELECT
-                w.ward_capacity,
-                COUNT(b.bed_id) AS beds_created
-            FROM mst_ward w
-            LEFT JOIN mst_bed b
-            ON w.ward_id = b.ward_id
-            WHERE w.ward_id = :id
-            GROUP BY w.ward_capacity`,
-
+            `SELECT w.ward_name, w.capacity, COUNT(b.bed_id) AS beds_created
+             FROM mst_ward w
+             LEFT JOIN mst_bed b ON w.ward_name = b.ward_name
+             WHERE w.ward_id = :id
+             GROUP BY w.ward_name, w.capacity`,
             [ward_id],
-
-            {
-                outFormat: oracledb.OUT_FORMAT_OBJECT
-            }
-
+            { outFormat: oracledb.OUT_FORMAT_OBJECT }
         );
 
-        const capacity = wardInfo.rows[0].WARD_CAPACITY;
-        const bedsCreated = wardInfo.rows[0].BEDS_CREATED;
-
-        if (bedsCreated >= capacity) {
-
-            return res.status(400).json({
-
-                message: "Ward capacity is full. Cannot add more beds."
-
-            });
-
+        if (wardInfo.rows.length === 0) {
+            return res.status(400).json({ message: "Please select a valid ward." });
         }
 
+        const wardName = wardInfo.rows[0].WARD_NAME;
+        const capacity = wardInfo.rows[0].CAPACITY;
+        const bedsCreated = wardInfo.rows[0].BEDS_CREATED;
+        if (bedsCreated >= capacity) {
+            return res.status(400).json({ message: "Ward capacity is full. Cannot add more beds." });
+        }
+
+        const nextIdResult = await connection.execute(
+            `SELECT NVL(MAX(bed_id), 0) + 1 AS next_id FROM mst_bed`,
+            [],
+            { outFormat: oracledb.OUT_FORMAT_OBJECT }
+        );
+        const bedId = nextIdResult.rows[0].NEXT_ID;
+
         const result = await connection.execute(
-            `INSERT INTO mst_bed
-            (WARD_ID, BED_NUMBER, BED_TYPE)
-            VALUES (:ward_id, :bed_number, :bed_type)
-            RETURNING BED_ID INTO :bed_id`,
+            `INSERT INTO mst_bed (BED_ID, WARD_NAME, BED_NUMBER, BED_TYPE)
+             VALUES (:bed_id, :ward_name, :bed_number, :bed_type)`,
             {
-                ward_id,
+                bed_id: bedId,
+                ward_name: wardName,
                 bed_number,
-                bed_type,
-                bed_id: {
-                    dir: oracledb.BIND_OUT,
-                    type: oracledb.NUMBER
-                }
+                bed_type
             },
             { autoCommit: true }
         );
 
-        const generatedBedId = result.outBinds.bed_id[0];
-
-        res.status(201).json({
-            message: "Bed added successfully.",
-            bed_id: generatedBedId
-        });
-
+        res.status(201).json({ message: "Bed added successfully.", bed_id: bedId });
     } catch (err) {
-
-        // console.log(err);
-        res.status(500).json({
-            message: "Failed to add bed. Enter Unique Bed Number."
-        });
-
+        res.status(500).json({ message: "Failed to add bed. Enter Unique Bed Number." });
     } finally {
-
-        if (connection)
-            await connection.close();
-    }
-}
-
-async function getBeds(req, res) {
-
-    let connection;
-
-    try {
-
-        connection = await getConnection();
-
-        const result = await connection.execute(
-            `SELECT * FROM mst_bed`
-        );
-
-        res.json(result.rows);
-
-    } catch (err) {
-
-        console.log(err);
-
-    } finally {
-
-        if (connection)
-            await connection.close();
+        if (connection) await connection.close();
     }
 }
 
 async function getBedById(req, res) {
-
     let connection;
 
     try {
-
         connection = await getConnection();
-
         const result = await connection.execute(
-
-            `SELECT
-                b.bed_id,
-                b.bed_number,
-                b.bed_type,
-                b.ward_id,
-                w.ward_name
+            `SELECT b.bed_id, b.bed_number, b.bed_type, w.ward_id, w.ward_name
              FROM mst_bed b
-             INNER JOIN mst_ward w
-             ON b.ward_id = w.ward_id
+             INNER JOIN mst_ward w ON b.ward_name = w.ward_name
              WHERE b.bed_id = :id`,
-
             [req.params.id],
-
-            {
-                outFormat: oracledb.OUT_FORMAT_OBJECT
-            }
-
+            { outFormat: oracledb.OUT_FORMAT_OBJECT }
         );
-
-        if (result.rows.length === 0) {
-
-            return res.status(404).json({
-                message: "Bed Not Found"
-            });
-
-        }
-
+        if (result.rows.length === 0) return res.status(404).json({ message: "Bed Not Found" });
         res.json(result.rows[0]);
-
     } catch (err) {
-
-        res.status(500).json({
-            // message: err.message
-            message: "Error from Database. Get Bed Section"
-        });
-
+        res.status(500).json({ message: "Error from Database. Get Bed Section" });
     } finally {
-
-        if (connection)
-            await connection.close();
-
+        if (connection) await connection.close();
     }
-
 }
 
-async function getPreviousBed(req, res) {
-
+async function getAdjacentBed(req, res, operator, boundaryMessage) {
     let connection;
-
     try {
-
         connection = await getConnection();
-
         const result = await connection.execute(
-
-            `SELECT
-                b.bed_id,
-                b.bed_number,
-                b.bed_type,
-                b.ward_id,
-                w.ward_name
+            `SELECT b.bed_id, b.bed_number, b.bed_type, w.ward_id, w.ward_name
              FROM mst_bed b
-             INNER JOIN mst_ward w
-             ON b.ward_id = w.ward_id
+             INNER JOIN mst_ward w ON b.ward_name = w.ward_name
              WHERE b.bed_id = (
-                    SELECT MAX(bed_id)
-                    FROM mst_bed
-                    WHERE bed_id < :id
+                SELECT ${operator}(bed_id) FROM mst_bed WHERE bed_id ${operator === 'MAX' ? '<' : '>'} :id
              )`,
-
             [req.params.id],
-
-            {
-                outFormat: oracledb.OUT_FORMAT_OBJECT
-            }
-
+            { outFormat: oracledb.OUT_FORMAT_OBJECT }
         );
-
-        if (result.rows.length === 0) {
-
-            return res.status(404).json({
-                message: "This is the first record."
-            });
-
-        }
-
+        if (result.rows.length === 0) return res.status(404).json({ message: boundaryMessage });
         res.json(result.rows[0]);
-
     } catch (err) {
-
-        res.status(500).json({
-            // message: err.message
-            message: "Can not go to previous. DB Error"
-        });
-
+        res.status(500).json({ message: err.message });
     } finally {
-
-        if (connection)
-            await connection.close();
-
+        if (connection) await connection.close();
     }
-
 }
 
-async function getNextBed(req, res) {
+function getPreviousBed(req, res) {
+    return getAdjacentBed(req, res, 'MAX', 'This is the first record.');
+}
 
-    let connection;
-
-    try {
-
-        connection = await getConnection();
-
-        const result = await connection.execute(
-
-            `SELECT
-                b.bed_id,
-                b.bed_number,
-                b.bed_type,
-                b.ward_id,
-                w.ward_name
-             FROM mst_bed b
-             INNER JOIN mst_ward w
-             ON b.ward_id = w.ward_id
-             WHERE b.bed_id = (
-                    SELECT MIN(bed_id)
-                    FROM mst_bed
-                    WHERE bed_id > :id
-             )`,
-
-            [req.params.id],
-
-            {
-                outFormat: oracledb.OUT_FORMAT_OBJECT
-            }
-
-        );
-
-        if (result.rows.length === 0) {
-
-            return res.status(404).json({
-                message: "This is the Last record."
-            });
-
-        }
-
-        res.json(result.rows[0]);
-
-    } catch (err) {
-
-        res.status(500).json({
-            message: err.message
-        });
-
-    } finally {
-
-        if (connection)
-            await connection.close();
-
-    }
-
+function getNextBed(req, res) {
+    return getAdjacentBed(req, res, 'MIN', 'This is the last record.');
 }
 
 async function updateBed(req, res) {
-
     const { ward_id, bed_number, bed_type } = req.body;
-
-    const bedId = req.params.id;
-
     let connection;
 
     try {
-
+        if (!ward_id || !bed_number || !bed_type || bed_number.trim().length > 20) {
+            return res.status(400).json({ message: "Enter a Bed Number of up to 20 characters." });
+        }
         connection = await getConnection();
+        const wardResult = await connection.execute(
+            `SELECT ward_name FROM mst_ward WHERE ward_id = :ward_id`,
+            { ward_id },
+            { outFormat: oracledb.OUT_FORMAT_OBJECT }
+        );
+        if (wardResult.rows.length === 0) return res.status(400).json({ message: "Please select a valid ward." });
 
         const result = await connection.execute(
-
             `UPDATE mst_bed
-             SET
-                ward_id = :ward_id,
-                bed_number = :bed_number,
-                bed_type = :bed_type
+             SET ward_name = :ward_name, bed_number = :bed_number, bed_type = :bed_type
              WHERE bed_id = :bed_id`,
-
-            {
-                ward_id,
-                bed_number,
-                bed_type,
-                bed_id: bedId
-            },
-
-            {
-                autoCommit: true
-            }
-
+            { ward_name: wardResult.rows[0].WARD_NAME, bed_number, bed_type, bed_id: req.params.id },
+            { autoCommit: true }
         );
-
-        if (result.rowsAffected === 0) {
-
-            return res.status(404).json({
-
-                message: "Bed not found."
-
-            });
-
-        }
-
-        res.json({
-
-            message: "Bed updated successfully."
-
-        });
-
+        if (result.rowsAffected === 0) return res.status(404).json({ message: "Bed not found." });
+        res.json({ message: "Bed updated successfully." });
     } catch (err) {
-
         console.error(err);
-
-        res.status(500).json({
-
-            // message: err.message
-            message: "Error From DataBase.Update Bed section."
-
-        });
-
+        res.status(500).json({ message: "Error From DataBase.Update Bed section." });
     } finally {
-
-        if (connection)
-            await connection.close();
-
+        if (connection) await connection.close();
     }
-
 }
 
 async function getWardDetails(req, res) {
@@ -435,13 +218,13 @@ async function getWardDetails(req, res) {
         const result = await connection.execute(
 
             `SELECT
-                w.ward_capacity,
+                w.capacity,
                 COUNT(b.bed_id) AS beds_created
              FROM mst_ward w
              LEFT JOIN mst_bed b
-             ON w.ward_id = b.ward_id
+             ON w.ward_name = b.ward_name
              WHERE w.ward_id = :id
-             GROUP BY w.ward_capacity`,
+             GROUP BY w.capacity`,
 
             [wardId],
 
@@ -460,7 +243,7 @@ async function getWardDetails(req, res) {
         }
         // console.log(result);
 
-        const capacity = result.rows[0].WARD_CAPACITY;
+        const capacity = result.rows[0].CAPACITY;
         const bedsCreated = result.rows[0].BEDS_CREATED;
 
         res.json({
@@ -555,7 +338,7 @@ async function searchBeds(req, res) {
                 b.bed_type
             FROM mst_bed b
             INNER JOIN mst_ward w
-                ON b.ward_id = w.ward_id
+                ON b.ward_name = w.ward_name
             WHERE UPPER(b.bed_number) LIKE UPPER(:term || '%')
             ORDER BY b.bed_number`,
 
@@ -613,7 +396,7 @@ async function searchBedsByID(req, res) {
                 b.bed_type
             FROM mst_bed b
             INNER JOIN mst_ward w
-                ON b.ward_id = w.ward_id
+                ON b.ward_name = w.ward_name
             WHERE UPPER(b.bed_id) LIKE UPPER(:term || '%')
             ORDER BY b.bed_id`,
 
@@ -657,7 +440,6 @@ module.exports = {
     getWardTypes,
     getWardDetails,
     addBed,
-    getBeds,
     getBedById,
     getPreviousBed,
     getNextBed,

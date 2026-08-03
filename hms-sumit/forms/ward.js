@@ -140,7 +140,7 @@ function setNewMode() {
     document.getElementById("updateBtn").style.display = "none";
     const findBtn = document.getElementById("findBtn");
     const newBtn = document.getElementById("newBtn");
-    newBtn.style.background = "linear-gradient(90deg, #6a4df5, #7f59ff)";
+    newBtn.style.background = "#7c3aed";
     newBtn.style.color = "white";
     findBtn.style.background = "white";
     findBtn.style.color = "black";
@@ -154,7 +154,7 @@ function setEditMode() {
     document.getElementById("updateBtn").style.display = "inline-block";
     const findBtn = document.getElementById("findBtn");
     const newBtn = document.getElementById("newBtn");
-    findBtn.style.background = "linear-gradient(90deg, #6a4df5, #7f59ff)";
+    findBtn.style.background = "#7c3aed";
     findBtn.style.color = "white";
     newBtn.style.background = "white";
     newBtn.style.color = "black";

@@ -3,13 +3,13 @@
  */
 
 document.addEventListener('DOMContentLoaded', async () => {
-    
+
     const form = document.getElementById('doctorMasterForm');
     const statusMsg = document.getElementById('statusMessage');
     const deptSelect = document.getElementById('department_id');
     const lookupDropdown = document.getElementById('lookupDropdown');
 
-    
+
     const doctorIdInput = document.getElementById('doctor_id');
     const doctorCodeInput = document.getElementById('doctor_code');
     const doctorNameInput = document.getElementById('doctor_name');
@@ -17,13 +17,13 @@ document.addEventListener('DOMContentLoaded', async () => {
     const feeInput = document.getElementById('consultation_fee');
     const statusSelect = document.getElementById('status');
 
-    
+
     const errDoctorCode = document.getElementById('err_doctor_code');
     const errDoctorName = document.getElementById('err_doctor_name');
     const errDept = document.getElementById('err_department_id');
     const errFee = document.getElementById('err_consultation_fee');
 
-     
+
     const btnModeFind = document.getElementById('btnModeFind');
     const btnModeNew = document.getElementById('btnModeNew');
     const btnSave = document.getElementById('btnSave');
@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const btnNext = document.getElementById('btnNext');
     const btnExit = document.getElementById('btnExit');
 
-    
+
     const exitModal = document.getElementById('exitModal');
     const btnExitYes = document.getElementById('btnExitYes');
     const btnExitNo = document.getElementById('btnExitNo');
@@ -50,15 +50,15 @@ document.addEventListener('DOMContentLoaded', async () => {
     const alertModalMessage = document.getElementById('alertModalMessage');
     const btnAlertOk = document.getElementById('btnAlertOk');
 
-    // State
-    let currentMode = 'NEW'; // ya tou NEW nhi tou FIND
+
+    let currentMode = 'NEW';
     let doctorsList = [];
     let currentDoctorIndex = -1;
     let nextPredictedId = 101;
     let originalRecordData = null;
     let pendingNavigationAction = null;
 
-    // --- 1. Helper Modals ---
+
     function showAlert(title, message) {
         alertModalTitle.textContent = title;
         alertModalMessage.textContent = message;
@@ -78,7 +78,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         helpModal.classList.remove('active');
     });
 
-    // help button ke liye click functionality
+
     document.querySelectorAll('.help-badge').forEach(badge => {
         badge.addEventListener('click', (e) => {
             e.stopPropagation();
@@ -87,7 +87,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
     });
 
-    // unsaved changes check krne ke liye function
+
     function isFormDirty() {
         if (currentMode === 'FIND') {
             if (!originalRecordData) return false;
@@ -100,7 +100,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 String(statusSelect.value) !== String(originalRecordData.status != null ? originalRecordData.status : '1')
             );
         } else {
-            
+
             return (
                 doctorCodeInput.value.trim() !== '' ||
                 doctorNameInput.value.trim() !== '' ||
@@ -144,10 +144,10 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     });
 
-    
+
     async function loadDepartmentsLOV() {
         const departments = await DoctorAPI.getDepartmentsLOV();
-        
+
         deptSelect.innerHTML = '';
         departments.forEach(dept => {
             const opt = document.createElement('option');
@@ -174,14 +174,14 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     }
 
-    
+
     function setStatus(message, type = '') {
         statusMsg.textContent = message;
         statusMsg.className = 'status-bar';
         if (type) statusMsg.classList.add(type);
     }
 
-    
+
     function showFieldError(field, hintElement) {
         field.classList.add('input-error');
         if (hintElement) hintElement.classList.add('active');
@@ -245,7 +245,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
     statusSelect.addEventListener('change', updateActionButtons);
 
-    
+
     async function refreshPredictedNextId() {
         try {
             const list = await DoctorAPI.getDoctors();
@@ -272,19 +272,19 @@ document.addEventListener('DOMContentLoaded', async () => {
             btnModeNew.classList.add('active');
             btnModeFind.classList.remove('active');
             btnSave.textContent = 'Save';
-            
+
             doctorIdInput.value = '';
             doctorIdInput.placeholder = String(nextPredictedId);
             doctorIdInput.classList.add('input-greyed');
             clearFields();
             originalRecordData = null;
             setStatus('');
-            refreshPredictedNextId(); 
+            refreshPredictedNextId();
         } else {
             btnModeFind.classList.add('active');
             btnModeNew.classList.remove('active');
             btnSave.textContent = 'Update';
-            
+
             doctorIdInput.value = '';
             doctorIdInput.placeholder = '';
             originalRecordData = null;
@@ -294,7 +294,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         updateActionButtons();
     }
 
-   
+
     async function populateForm(doc) {
         clearAllErrors();
         doctorIdInput.value = doc.doctor_id || '';
@@ -304,8 +304,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         specializationInput.value = doc.specialization || '';
         feeInput.value = doc.consultation_fee != null ? Number(doc.consultation_fee).toFixed(2) : '';
         statusSelect.value = doc.status != null ? doc.status : '1';
-        
-        
+
+
         originalRecordData = {
             doctor_code: doc.doctor_code || '',
             doctor_name: doc.doctor_name || '',
@@ -317,7 +317,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         setStatus('');
         if (!doctorsList || doctorsList.length === 0) {
-            try { doctorsList = await DoctorAPI.getDoctors(); } catch (e) {}
+            try { doctorsList = await DoctorAPI.getDoctors(); } catch (e) { }
         }
         updateActionButtons();
     }
@@ -332,7 +332,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         currentDoctorIndex = -1;
     }
 
-    
+
     btnModeNew.addEventListener('click', () => {
         if (currentMode === 'NEW') return;
         checkUnsavedBeforeAction(() => setMode('NEW'));
@@ -343,10 +343,10 @@ document.addEventListener('DOMContentLoaded', async () => {
         checkUnsavedBeforeAction(() => setMode('FIND'));
     });
 
-    
+
     doctorCodeInput.addEventListener('input', async () => {
         if (currentMode !== 'FIND') return;
-        
+
         const query = doctorCodeInput.value.trim();
         if (!query) {
             lookupDropdown.classList.remove('active');
@@ -382,7 +382,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     });
 
-    
+
     async function executeSaveOrUpdate() {
         // If in FIND mode and no changes were made
         if (currentMode === 'FIND' && !isFormDirty()) {
@@ -485,7 +485,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         doctorsList = await DoctorAPI.getDoctors();
         if (!doctorsList || doctorsList.length === 0) return setStatus('No doctor records available.', 'error');
 
-        // Always sort chronologically by doctor_id ascending (1, 2, 3...)
+
         doctorsList.sort((a, b) => Number(a.doctor_id) - Number(b.doctor_id));
 
         const currentId = Number(doctorIdInput.value);
@@ -504,7 +504,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             if (foundIdx > 0) {
                 targetIdx = foundIdx - 1;
             } else {
-                
+
                 targetIdx = doctorsList.length - 1;
             }
             currentDoctorIndex = targetIdx;
@@ -524,7 +524,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         doctorsList = await DoctorAPI.getDoctors();
         if (!doctorsList || doctorsList.length === 0) return setStatus('No doctor records available.', 'error');
 
-        
+
         doctorsList.sort((a, b) => Number(a.doctor_id) - Number(b.doctor_id));
 
         const currentId = Number(doctorIdInput.value);
@@ -533,7 +533,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             foundIdx = doctorsList.findIndex(d => Number(d.doctor_id) === currentId);
         }
 
-        
+
         if (foundIdx === doctorsList.length - 1) {
             return checkUnsavedBeforeAction(() => setMode('NEW'));
         }
@@ -543,7 +543,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             if (foundIdx >= 0 && foundIdx < doctorsList.length - 1) {
                 targetIdx = foundIdx + 1;
             } else {
-                
+
                 targetIdx = 0;
             }
             currentDoctorIndex = targetIdx;
