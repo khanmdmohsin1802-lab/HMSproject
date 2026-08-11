@@ -18,7 +18,7 @@
         padding: 30px;
         box-sizing: border-box;
     }
-    
+
     #outerbox {
         width: 98%;
         max-width: 1650px;
@@ -34,7 +34,7 @@
         flex-direction: column;
         justify-content: center;
     }
-    
+
     #page {
         width: 100%;
         max-width: 1550px;
@@ -43,7 +43,7 @@
         flex-direction: column;
         gap: 22px;
     }
-    
+
     #mainHeading {
         background-color: #7c3aed;
         color: white;
@@ -57,7 +57,7 @@
         border-radius: 8px;
         box-shadow: 0 10px 20px rgba(124, 58, 237, 0.2);
     }
-    
+
     #subHeading {
         width: fit-content;
         background-color: #6d28d9;
@@ -85,14 +85,14 @@
         gap: 24px 35px;
         box-sizing: border-box;
     }
-    
+
     .row {
         margin-bottom: 0;
         display: flex;
         align-items: center;
         width: 100%;
     }
-    
+
     label {
         display: inline-flex;
         align-items: center;
@@ -103,12 +103,12 @@
         font-size: 16px;
         white-space: nowrap;
     }
-    
+
     #stock_txn_id {
         flex: 1;
         max-width: 120px;
     }
-    
+
     #medicine_name {
         flex: 1;
         max-width: 320px;
@@ -138,7 +138,7 @@
         box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
         display: none;
     }
-    
+
     .autocomplete-suggestion {
         padding: 10px 14px;
         cursor: pointer;
@@ -147,11 +147,11 @@
         transition: background-color 0.2s ease;
         text-align: left;
     }
-    
+
     .autocomplete-suggestion:hover {
         background-color: #f1f5f9;
     }
-    
+
     input, select, textarea {
         padding: 10px 14px;
         font-size: 14px;
@@ -164,26 +164,26 @@
         font-family: 'Helvetica', 'Arial', sans-serif;
         transition: all 0.25s ease;
     }
-    
+
     input:focus, select:focus, textarea:focus {
         outline: none;
         background: #ffffff;
         border-color: #3b82f6;
         box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
     }
-    
+
     input.readonly-field {
         background-color: #e2e8f0;
         color: #64748b;
         border: 1.5px solid #cbd5e1;
         cursor: not-allowed;
     }
-    
+
     input.readonly-field:focus {
         border-color: #cbd5e1;
         box-shadow: none;
     }
-    
+
     input.error-border, select.error-border, textarea.error-border {
         border-color: #f43f5e !important;
         background-color: #fff1f2 !important;
@@ -199,7 +199,7 @@
         margin-left: 0;
         flex-shrink: 0;
     }
-    
+
     .mode-btn {
         padding: 8px 14px;
         background-color: white;
@@ -213,18 +213,18 @@
         margin: 0;
         outline: none;
     }
-    
+
     .mode-btn.active {
         background-color: #5b3caf;
         color: white;
         border: none;
         box-shadow: none;
     }
-    
+
     .mode-btn:not(.active):hover {
         background-color: rgba(91, 60, 175, 0.08);
     }
-    
+
     #buttonBox {
         margin-top: 35px;
         text-align: center;
@@ -232,7 +232,7 @@
         justify-content: center;
         gap: 15px;
     }
-    
+
     #buttonBox button {
         padding: 12px 28px;
         border: none;
@@ -246,33 +246,33 @@
         align-items: center;
         justify-content: center;
     }
-    
+
     #saveBtn {
         background-color: #22c55e;
     }
-    
+
     #saveBtn:hover {
         background-color: #16a34a;
     }
-    
+
     #prevBtn, #nextBtn {
         background-color: #6d28d9;
         font-size: 16px !important;
         padding: 12px 24px !important;
     }
-    
+
     #prevBtn:hover, #nextBtn:hover {
         background-color: #5b21b6;
     }
-    
+
     #exitBtn {
         background-color: #ef4444;
     }
-    
+
     #exitBtn:hover {
         background-color: #dc2626;
     }
-    
+
     #buttonBox button:disabled {
         background-color: #cbd5e1 !important;
         color: #94a3b8 !important;
@@ -280,7 +280,7 @@
         box-shadow: none !important;
         opacity: 0.7;
     }
-    
+
     .star {
         color: #ef4444;
         font-weight: 700;
@@ -306,7 +306,7 @@
         font-family: 'Helvetica', 'Arial', sans-serif;
         padding: 0;
     }
-    
+
     .help-btn:hover {
         border-color: #7c3aed;
         background-color: rgba(124, 58, 237, 0.08);
@@ -319,9 +319,9 @@
   <div id="page">
     <div id="mainHeading">Hospital Management System</div>
     <div id="subHeading">Inventory Stock Transaction</div>
-    
+
     <p id="msg"></p>
-    
+
     <div id="formbox">
       <div class="row">
         <label for="stock_txn_id">Stock Txn Id:<button type="button" class="help-btn" onclick="showAlert('Auto-generated transaction ID.')">i</button></label>
@@ -355,7 +355,7 @@
         <input type="number" id="quantity" min="1" step="1">
       </div>
     </div>
-    
+
     <div id="buttonBox">
       <button type="button" id="saveBtn" onclick="saveRecord()">Save</button>
       <button type="button" id="prevBtn" onclick="prevRecord()">Previous</button>
@@ -386,7 +386,7 @@
     await loadMedicines();
     await loadStockTransactions();
     setNewMode();
-    
+
     document.querySelectorAll("input, select, textarea").forEach(element => {
       element.addEventListener("input", function() {
         this.classList.remove("error-border");
@@ -414,7 +414,7 @@
     const showSuggestions = () => {
       const val = medNameInput.value.trim().toLowerCase();
       medAutocomplete.innerHTML = "";
-      
+
       if (findClicked) {
         let matches = [];
         if (val === "") {
@@ -483,7 +483,7 @@
       }
     });
   };
-  
+
   function changeMode(targetMode) {
     if ((targetMode === 'New' && findClicked === false) || (targetMode === 'Find' && findClicked === true)) {
       return;
@@ -522,7 +522,7 @@
     const nextBtn = document.getElementById("nextBtn");
     const prevBtn = document.getElementById("prevBtn");
     if (!nextBtn || !prevBtn) return;
-    
+
     nextBtn.style.display = "inline-flex";
     prevBtn.style.display = "inline-flex";
 
@@ -550,7 +550,7 @@
     resetForm();
     updateNavButtons();
   }
-  
+
   function setFindMode() {
     findClicked = true;
     const btnNew = document.getElementById("modeBtnNew");
@@ -567,7 +567,7 @@
     document.getElementById("medicine_name").focus();
     updateNavButtons();
   }
-  
+
   async function loadMedicines() {
     try {
       const res = await dbFetch('/mst_medicine');
@@ -590,7 +590,7 @@
       showMsg("Unable to load records", "darkred");
     }
   }
-  
+
   function searchRecordByName() {
     const name = document.getElementById("medicine_name").value.trim().toLowerCase();
     if (name === "") {
@@ -610,7 +610,7 @@
       updateNavButtons();
     }
   }
-  
+
   function searchRecordById() {
     const idVal = document.getElementById("stock_txn_id").value.trim();
     if (idVal === "") {
@@ -644,7 +644,7 @@
     markClean();
     updateNavButtons();
   }
-  
+
   function clearFormFieldsExceptId() {
     document.getElementById("medicine_name").value = "";
     document.getElementById("txn_type").value = "IN";
@@ -657,21 +657,21 @@
     document.getElementById("txn_type").value = "IN";
     document.getElementById("quantity").value = "";
   }
-  
+
   function resetForm() {
     document.getElementById("stock_txn_id").value = "";
     document.getElementById("medicine_name").value = "";
     document.getElementById("txn_type").value = "IN";
     document.getElementById("quantity").value = "";
     selectedMedicineId = null;
-    
+
     document.querySelectorAll(".error-border").forEach(el => {
       el.classList.remove("error-border");
     });
-    
+
     showMsg("", "");
     position = -1;
-    
+
     if (!findClicked) {
       const nextId = stockData.length > 0 ? Math.max(...stockData.map(s => s.stock_txn_id), 0) + 1 : 1;
       document.getElementById("stock_txn_id").value = nextId;
@@ -679,7 +679,7 @@
     markClean();
     updateNavButtons();
   }
-  
+
   function showMsg(message, color) {
     const msgEl = document.getElementById("msg");
     if (!message) {
@@ -696,7 +696,7 @@
       msgEl.classList.add("msg-error");
     }
   }
-  
+
   function nextRecord() {
     if (isDirty) {
       showUnsavedChangesDialog(
@@ -722,7 +722,7 @@
       showToast("No records available", "error");
       return;
     }
-    
+
     if (position === -1) {
       position = 0;
     } else if (position < stockData.length - 1) {
@@ -733,7 +733,7 @@
       showMsg("Showing new record entry form", "green");
       return;
     }
-    
+
     populateForm(stockData[position]);
     findClicked = true;
     const btnNew = document.getElementById("modeBtnNew");
@@ -746,7 +746,7 @@
     showMsg("", "");
     updateNavButtons();
   }
-  
+
   function prevRecord() {
     if (isDirty) {
       showUnsavedChangesDialog(
@@ -772,7 +772,7 @@
       showToast("No records available", "error");
       return;
     }
-    
+
     if (position === -1) {
       position = stockData.length - 1;
     } else if (position > 0) {
@@ -782,7 +782,7 @@
       showToast("No previous record found", "error");
       return;
     }
-    
+
     populateForm(stockData[position]);
     findClicked = true;
     const btnNew = document.getElementById("modeBtnNew");
@@ -795,13 +795,13 @@
     showMsg("", "");
     updateNavButtons();
   }
-  
+
   async function saveRecord() {
     const stock_txn_id = document.getElementById("stock_txn_id").value;
     const medicine_name = document.getElementById("medicine_name").value.trim();
     const txn_type = document.getElementById("txn_type").value;
     const quantity = document.getElementById("quantity").value.trim();
-    
+
     if (findClicked && !isDirty) {
       showToast("No changes to update", "info");
       showMsg("No changes to update", "blue");
@@ -809,7 +809,7 @@
     }
 
     let hasError = false;
-    
+
     if (medicine_name === "" || selectedMedicineId === null) {
       document.getElementById("medicine_name").classList.add("error-border");
       hasError = true;
@@ -818,19 +818,19 @@
       document.getElementById("quantity").classList.add("error-border");
       hasError = true;
     }
-    
+
     if (hasError) {
       showMsg("Please fill in all mandatory fields with valid values", "darkred");
       showToast("Required fields are missing or invalid", "error");
       return false;
     }
-    
+
     const body = {
       medicine_id: selectedMedicineId,
       txn_type: txn_type,
       quantity: parseInt(quantity, 10)
     };
-    
+
     try {
       let result;
       if (findClicked && stock_txn_id) {
@@ -838,7 +838,7 @@
       } else {
         result = await dbFetch('/trn_inventory_stock', 'POST', body);
       }
-      
+
       if (result && result.success) {
         showToast(result.message || "Record saved successfully!", "success");
         await loadStockTransactions();
@@ -852,30 +852,29 @@
     }
     return false;
   }
-  
-  function exitPage() {
-    if (isDirty) {
-      showUnsavedChangesDialog(
-        async () => {
-          const saved = await saveRecord();
-          if (saved) {
-            history.back();
-          }
-        },
-        () => {
-          markClean();
-          history.back();
-        }
-      );
-    } else {
-      history.back();
-    }
+
+  function goToLandingPage() {
+    window.location.href = '/';
   }
 
-  function showUnsavedChangesDialog(onSave, onDiscard) {
+  function exitPage() {
+    showUnsavedChangesDialog(
+      goToLandingPage,
+      () => {},
+      {
+        title: 'Confirm Exit',
+        message: 'Do you really want to exit? Clicking Yes will return to the landing page without saving.',
+        showCancel: false
+      }
+    );
+  }
+
+  function showUnsavedChangesDialog(onSave, onDiscard, options = {}) {
     const existing = document.getElementById('confirm-modal');
     if (existing) existing.remove();
-    
+    const dialogTitle = options.title || 'Unsaved Changes';
+    const dialogMessage = options.message || 'You have unsaved changes. Would you like to save them before moving on, discard them, or cancel?';
+    const showCancel = options.showCancel !== false;
     const modal = document.createElement('div');
     modal.id = 'confirm-modal';
     modal.style.position = 'fixed';
@@ -889,7 +888,7 @@
     modal.style.justifyContent = 'center';
     modal.style.zIndex = '9999';
     modal.style.fontFamily = "'Helvetica', 'Arial', sans-serif";
-    
+
     const box = document.createElement('div');
     box.style.backgroundColor = '#ffffff';
     box.style.padding = '30px';
@@ -900,27 +899,27 @@
     box.style.width = '90%';
     box.style.transform = 'scale(0.8)';
     box.style.transition = 'transform 0.2s ease-out';
-    
+
     const title = document.createElement('div');
-    title.innerText = 'Unsaved Changes';
+    title.innerText = dialogTitle;
     title.style.fontSize = '18px';
     title.style.fontWeight = '700';
     title.style.color = '#1e1b4b';
     title.style.marginBottom = '12px';
-    
+
     const msg = document.createElement('div');
-    msg.innerText = 'You have unsaved changes. Would you like to save them before moving on, discard them, or cancel?';
+    msg.innerText = dialogMessage;
     msg.style.fontSize = '14px';
     msg.style.color = '#4a5568';
     msg.style.marginBottom = '24px';
     msg.style.lineHeight = '1.5';
-    
+
     const btnGroup = document.createElement('div');
     btnGroup.style.display = 'flex';
     btnGroup.style.gap = '10px';
     btnGroup.style.justifyContent = 'center';
     btnGroup.style.flexWrap = 'wrap';
-    
+
     const saveBtn = document.createElement('button');
     saveBtn.innerText = 'Yes';
     saveBtn.style.backgroundColor = '#22c55e';
@@ -936,7 +935,7 @@
       modal.remove();
       await onSave();
     };
-    
+
     const discardBtn = document.createElement('button');
     discardBtn.innerText = 'No';
     discardBtn.style.backgroundColor = '#ef4444';
@@ -952,7 +951,7 @@
       modal.remove();
       onDiscard();
     };
-    
+
     const cancelBtn = document.createElement('button');
     cancelBtn.innerText = 'Cancel';
     cancelBtn.style.backgroundColor = '#cbd5e1';
@@ -967,17 +966,17 @@
     cancelBtn.onclick = () => {
       modal.remove();
     };
-    
+
     btnGroup.appendChild(saveBtn);
     btnGroup.appendChild(discardBtn);
-    btnGroup.appendChild(cancelBtn);
-    
+    if (showCancel) btnGroup.appendChild(cancelBtn);
+
     box.appendChild(title);
     box.appendChild(msg);
     box.appendChild(btnGroup);
     modal.appendChild(box);
     document.body.appendChild(modal);
-    
+
     setTimeout(() => {
       box.style.transform = 'scale(1)';
     }, 10);

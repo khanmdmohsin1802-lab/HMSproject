@@ -1,5 +1,7 @@
 var original = {};
 var pendingNav = null;
+const LANDING_PAGE_URL = 'http://localhost:3000/';
+var pendingExit = false;
 
 function updateNextBtnState() {
     var isNew = document.getElementById('new_btn').classList.contains('active');
@@ -294,12 +296,27 @@ function isUpdateMode() {
     return document.getElementById('save_btn').innerText === 'Update';
 }
 
-function showUnsavedDialog(action) {
+function showUnsavedDialog(action, options) {
     pendingNav = action;
-    document.getElementById('unsaved_modal').showModal();
+    pendingExit = options && options.exit === true;
+    var modal = document.getElementById('unsaved_modal');
+    modal.querySelector('h3').innerText = pendingExit ? 'Confirm Exit' : 'Unsaved Changes';
+    modal.querySelector('p').innerText = pendingExit
+        ? 'Do you really want to exit? Clicking Yes will return to the landing page without saving.'
+        : 'You have unsaved changes. Save before moving on?';
+    document.getElementById('unsaved_cancel_btn').style.display = pendingExit ? 'none' : '';
+    modal.showModal();
 }
 
 document.getElementById('unsaved_save_btn').addEventListener('click', async function() {
+    if (pendingExit) {
+        document.getElementById('unsaved_modal').close();
+        if (pendingNav) await pendingNav();
+        pendingNav = null;
+        pendingExit = false;
+        return;
+    }
+
     var saved = await submitForm();
     document.getElementById('unsaved_modal').close();
     if (saved && pendingNav) {
@@ -309,6 +326,13 @@ document.getElementById('unsaved_save_btn').addEventListener('click', async func
 });
 
 document.getElementById('unsaved_discard_btn').addEventListener('click', async function() {
+    if (pendingExit) {
+        document.getElementById('unsaved_modal').close();
+        pendingNav = null;
+        pendingExit = false;
+        return;
+    }
+
     document.getElementById('unsaved_modal').close();
     if (pendingNav) {
         await pendingNav();
@@ -319,6 +343,7 @@ document.getElementById('unsaved_discard_btn').addEventListener('click', async f
 document.getElementById('unsaved_cancel_btn').addEventListener('click', function() {
     document.getElementById('unsaved_modal').close();
     pendingNav = null;
+    pendingExit = false;
 });
 
 function resetToNewMode() {
@@ -402,7 +427,11 @@ document.getElementById('prev_btn').addEventListener('click', async function() {
     }
 });
 
-document.getElementById('exit_btn').addEventListener('click', function() {});
+document.getElementById('exit_btn').addEventListener('click', function() {
+    showUnsavedDialog(function() {
+        window.location.href = LANDING_PAGE_URL;
+    }, { exit: true });
+});
 
 document.querySelectorAll('.info-icon').forEach(function(icon) {
     icon.addEventListener('click', function(e) {

@@ -398,5 +398,60 @@ function get_dropdown_data()
 
 function exit_page()
 {
-    history.back();
+    var existing = document.getElementById("exit-confirm-modal");
+    if (existing) {
+        existing.remove();
+    }
+
+    var modal = document.createElement("div");
+    modal.id = "exit-confirm-modal";
+    modal.style.position = "fixed";
+    modal.style.inset = "0";
+    modal.style.backgroundColor = "rgba(0, 0, 0, 0.4)";
+    modal.style.display = "flex";
+    modal.style.alignItems = "center";
+    modal.style.justifyContent = "center";
+    modal.style.zIndex = "9999";
+
+    var box = document.createElement("div");
+    box.style.backgroundColor = "#ffffff";
+    box.style.padding = "28px";
+    box.style.borderRadius = "12px";
+    box.style.boxShadow = "0 20px 40px rgba(0, 0, 0, 0.18)";
+    box.style.textAlign = "center";
+    box.style.maxWidth = "420px";
+    box.style.width = "90%";
+
+    var title = document.createElement("h3");
+    title.textContent = "Confirm Exit";
+
+    var message = document.createElement("p");
+    message.textContent = "Do you really want to exit? Clicking Yes will return to the landing page without saving.";
+
+    var actions = document.createElement("div");
+    actions.style.display = "flex";
+    actions.style.gap = "12px";
+    actions.style.justifyContent = "center";
+
+    var yesBtn = document.createElement("button");
+    yesBtn.type = "button";
+    yesBtn.textContent = "YES";
+    yesBtn.onclick = function() {
+        window.location.href = "/";
+    };
+
+    var noBtn = document.createElement("button");
+    noBtn.type = "button";
+    noBtn.textContent = "NO";
+    noBtn.onclick = function() {
+        modal.remove();
+    };
+
+    actions.appendChild(yesBtn);
+    actions.appendChild(noBtn);
+    box.appendChild(title);
+    box.appendChild(message);
+    box.appendChild(actions);
+    modal.appendChild(box);
+    document.body.appendChild(modal);
 }

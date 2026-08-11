@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPD Lab Order Entry — Hospital Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        <header class="header-section">
+            <h1 class="main-badge">Hospital Management System</h1>
+            <div class="sub-badge">IPD Lab Order Transaction Entry</div>
+            <div id="statusMessage" class="status-bar">Ready to create a new lab order.</div>
+        </header>
+        <section class="form-card admission-form-card">
+            <form id="ipdOrderForm" onsubmit="return false;">
+                <div class="form-group">
+                    <label class="form-label" for="lab_order_id">Lab Order ID <span class="help-badge" title="Auto-generated database identifier. In Find mode, search by ID, patient, or test.">i</span> :</label>
+                    <div class="input-col"><div class="input-wrapper">
+                        <input type="text" id="lab_order_id" class="input-greyed" readonly disabled autocomplete="off">
+                        <div class="segmented-toggle"><button type="button" id="btnModeFind" class="seg-btn">Find</button><button type="button" id="btnModeNew" class="seg-btn active">New</button></div>
+                        <div id="lookupDropdown" class="lookup-dropdown"></div>
+                    </div></div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="patient_id">Patient <span class="required-asterisk">*</span> <span class="help-badge" title="Select the patient for whom the test is ordered.">i</span> :</label>
+                    <div class="input-col"><div class="input-wrapper"><select id="patient_id" required><option value="" disabled selected hidden></option></select></div></div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="lab_test_id">Lab Test <span class="required-asterisk">*</span> <span class="help-badge" title="Select an active test from the Lab Test Master.">i</span> :</label>
+                    <div class="input-col"><div class="input-wrapper"><select id="lab_test_id" required><option value="" disabled selected hidden></option></select></div></div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="result_value">Result Value :</label>
+                    <div class="input-col"><div class="input-wrapper"><textarea id="result_value" rows="3" maxlength="4000" placeholder="Enter result once available"></textarea></div></div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="order_status">Order Status <span class="required-asterisk">*</span> :</label>
+                    <div class="input-col"><div class="input-wrapper"><select id="order_status" required><option value="Pending">Pending</option><option value="Completed">Completed</option></select></div></div>
+                </div>
+            </form>
+        </section>
+        <footer class="action-bar"><button type="button" id="btnSave" class="btn btn-save">Save</button><button type="button" id="btnPrevious" class="btn btn-nav">Previous</button><button type="button" id="btnNext" class="btn btn-nav">Next</button><button type="button" id="btnExit" class="btn btn-exit">Exit</button></footer>
+    </main>
+    <div id="exitModal" class="modal-overlay"><div class="modal-box"><h3 class="modal-title">Confirm Exit</h3><p class="modal-desc">Do you really want to exit? Clicking Yes will return to the landing page without saving.</p><div class="modal-actions"><button id="btnExitYes" class="btn btn-save">YES</button><button id="btnExitNo" class="btn btn-exit">NO</button></div></div></div>
+    <div id="helpModal" class="modal-overlay"><div class="modal-box-cream"><p id="helpModalMessage" class="modal-desc"></p><div class="modal-actions"><button id="btnHelpOk" class="btn-modal-purple">OK</button></div></div></div>
+    <div id="unsavedModal" class="modal-overlay"><div class="modal-box"><h3 class="modal-title">Unsaved Changes</h3><p class="modal-desc">You have unsaved changes. Would you like to save them before continuing?</p><div class="modal-actions"><button id="btnUnsavedSave" class="btn btn-save">YES</button><button id="btnUnsavedDiscard" class="btn btn-exit">NO</button><button id="btnUnsavedCancel" class="btn btn-nav">Cancel</button></div></div></div>
+    <div id="alertModal" class="modal-overlay"><div class="modal-box"><h3 id="alertModalTitle" class="modal-title">Notice</h3><p id="alertModalMessage" class="modal-desc"></p><div class="modal-actions"><button id="btnAlertOk" class="btn-modal-purple">OK</button></div></div></div>
+    <script src="api.js"></script><script src="ipd_order.js"></script>
+</body>
+</html>

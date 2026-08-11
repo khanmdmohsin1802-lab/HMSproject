@@ -18,7 +18,7 @@
         padding: 30px;
         box-sizing: border-box;
     }
-    
+
     #outerbox {
         width: 98%;
         max-width: 1650px;
@@ -34,7 +34,7 @@
         flex-direction: column;
         justify-content: center;
     }
-    
+
     #page {
         width: 100%;
         max-width: 1550px;
@@ -43,7 +43,7 @@
         flex-direction: column;
         gap: 22px;
     }
-    
+
     #mainHeading {
         background-color: #7c3aed;
         color: white;
@@ -57,7 +57,7 @@
         border-radius: 8px;
         box-shadow: 0 10px 20px rgba(124, 58, 237, 0.2);
     }
-    
+
     #subHeading {
         width: fit-content;
         background-color: #6d28d9;
@@ -85,14 +85,14 @@
         gap: 24px 35px;
         box-sizing: border-box;
     }
-    
+
     .row {
         margin-bottom: 0;
         display: flex;
         align-items: center;
         width: 100%;
     }
-    
+
     .row.align-start {
         align-items: flex-start;
     }
@@ -100,7 +100,7 @@
     .row.full-width {
         grid-column: span 2;
     }
-    
+
     label {
         display: inline-flex;
         align-items: center;
@@ -111,12 +111,12 @@
         font-size: 16px;
         white-space: nowrap;
     }
-    
+
     #role_id {
         flex: 1;
         max-width: 120px;
     }
-    
+
     #role_name {
         flex: 1;
         max-width: 320px;
@@ -142,7 +142,7 @@
         box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
         display: none;
     }
-    
+
     .autocomplete-suggestion {
         padding: 10px 14px;
         cursor: pointer;
@@ -151,11 +151,11 @@
         transition: background-color 0.2s ease;
         text-align: left;
     }
-    
+
     .autocomplete-suggestion:hover {
         background-color: #f1f5f9;
     }
-    
+
     input, select, textarea {
         padding: 10px 14px;
         font-size: 14px;
@@ -168,26 +168,26 @@
         font-family: 'Helvetica', 'Arial', sans-serif;
         transition: all 0.25s ease;
     }
-    
+
     input:focus, select:focus, textarea:focus {
         outline: none;
         background: #ffffff;
         border-color: #3b82f6;
         box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
     }
-    
+
     input.readonly-field {
         background-color: #e2e8f0;
         color: #64748b;
         border: 1.5px solid #cbd5e1;
         cursor: not-allowed;
     }
-    
+
     input.readonly-field:focus {
         border-color: #cbd5e1;
         box-shadow: none;
     }
-    
+
     input.error-border, select.error-border, textarea.error-border {
         border-color: #f43f5e !important;
         background-color: #fff1f2 !important;
@@ -203,7 +203,7 @@
         margin-left: 0;
         flex-shrink: 0;
     }
-    
+
     .mode-btn {
         padding: 8px 14px;
         background-color: white;
@@ -217,18 +217,18 @@
         margin: 0;
         outline: none;
     }
-    
+
     .mode-btn.active {
         background-color: #5b3caf;
         color: white;
         border: none;
         box-shadow: none;
     }
-    
+
     .mode-btn:not(.active):hover {
         background-color: rgba(91, 60, 175, 0.08);
     }
-    
+
     #buttonBox {
         margin-top: 35px;
         text-align: center;
@@ -236,7 +236,7 @@
         justify-content: center;
         gap: 15px;
     }
-    
+
     #buttonBox button {
         padding: 12px 28px;
         border: none;
@@ -250,33 +250,33 @@
         align-items: center;
         justify-content: center;
     }
-    
+
     #saveBtn {
         background-color: #16a34a;
     }
-    
+
     #saveBtn:hover {
         background-color: #15803d;
     }
-    
+
     #prevBtn, #nextBtn {
         background-color: #7c3aed;
         font-size: 16px !important;
         padding: 12px 24px !important;
     }
-    
+
     #prevBtn:hover, #nextBtn:hover {
         background-color: #6d28d9;
     }
-    
+
     #exitBtn {
         background-color: #ef4444;
     }
-    
+
     #exitBtn:hover {
         background-color: #dc2626;
     }
-    
+
     #buttonBox button:disabled {
         background-color: #cbd5e1 !important;
         color: #94a3b8 !important;
@@ -284,7 +284,7 @@
         box-shadow: none !important;
         opacity: 0.7;
     }
-    
+
     .star {
         color: #ef4444;
         font-weight: 700;
@@ -310,7 +310,7 @@
         font-family: 'Helvetica', 'Arial', sans-serif;
         padding: 0;
     }
-    
+
     .help-btn:hover {
         border-color: #7c3aed;
         background-color: rgba(124, 58, 237, 0.08);
@@ -323,9 +323,9 @@
   <div id="page">
     <div id="mainHeading">Hospital Management System</div>
     <div id="subHeading">Role Master Entry</div>
-    
+
     <p id="msg"></p>
-    
+
     <div id="formbox">
       <div class="row">
         <label for="role_id">Role Id:<button type="button" class="help-btn" onclick="showAlert('Auto-generated unique ID (read-only).')">i</button></label>
@@ -345,13 +345,13 @@
           <div id="role_name_autocomplete" class="autocomplete-suggestions" style="max-width: 320px;"></div>
         </div>
       </div>
-      
+
       <div class="row align-start full-width">
         <label for="description">Description:</label>
         <textarea id="description" maxlength="500"></textarea>
       </div>
     </div>
-    
+
     <div id="buttonBox">
       <button type="button" id="saveBtn" onclick="saveRecord()">Save</button>
       <button type="button" id="prevBtn" onclick="prevRecord()">Previous</button>
@@ -379,7 +379,7 @@
   window.onload = async function() {
     await loadRoles();
     setNewMode();
-    
+
     document.querySelectorAll("input, select, textarea").forEach(element => {
       element.addEventListener("input", function() {
         this.classList.remove("error-border");
@@ -403,7 +403,7 @@
 
     const roleNameInput = document.getElementById("role_name");
     const roleAutocomplete = document.getElementById("role_name_autocomplete");
-    
+
     const showSuggestions = () => {
       if (!findClicked) return;
       const val = roleNameInput.value.trim().toLowerCase();
@@ -446,7 +446,7 @@
       }
     });
   };
-  
+
   function changeMode(targetMode) {
     if ((targetMode === 'New' && findClicked === false) || (targetMode === 'Find' && findClicked === true)) {
       return;
@@ -485,7 +485,7 @@
     const nextBtn = document.getElementById("nextBtn");
     const prevBtn = document.getElementById("prevBtn");
     if (!nextBtn || !prevBtn) return;
-    
+
     nextBtn.style.display = "inline-flex";
     prevBtn.style.display = "inline-flex";
 
@@ -513,7 +513,7 @@
     resetForm();
     updateNavButtons();
   }
-  
+
   function setFindMode() {
     findClicked = true;
     const btnNew = document.getElementById("modeBtnNew");
@@ -530,7 +530,7 @@
     document.getElementById("role_name").focus();
     updateNavButtons();
   }
-  
+
   async function loadRoles() {
     try {
       const res = await dbFetch('/mst_role');
@@ -542,7 +542,7 @@
       showMsg("Unable to load records", "darkred");
     }
   }
-  
+
   function searchRecordByName() {
     const name = document.getElementById("role_name").value.trim().toLowerCase();
     if (name === "") {
@@ -551,7 +551,7 @@
       updateNavButtons();
       return;
     }
-    
+
     const index = roleData.findIndex(role => role.role_name.toLowerCase() === name);
     if (index !== -1) {
       position = index;
@@ -563,7 +563,7 @@
       updateNavButtons();
     }
   }
-  
+
   function populateForm(role) {
     document.querySelectorAll(".error-border").forEach(el => {
       el.classList.remove("error-border");
@@ -574,7 +574,7 @@
     markClean();
     updateNavButtons();
   }
-  
+
   function searchRecordById() {
     const idVal = document.getElementById("role_id").value.trim();
     if (idVal === "") {
@@ -605,19 +605,19 @@
     document.getElementById("role_id").value = "";
     document.getElementById("description").value = "";
   }
-  
+
   function resetForm() {
     document.getElementById("role_id").value = "";
     document.getElementById("role_name").value = "";
     document.getElementById("description").value = "";
-    
+
     document.querySelectorAll(".error-border").forEach(el => {
       el.classList.remove("error-border");
     });
-    
+
     showMsg("", "");
     position = -1;
-    
+
     if (!findClicked) {
       const nextId = roleData.length > 0 ? Math.max(...roleData.map(r => r.role_id), 0) + 1 : 1;
       document.getElementById("role_id").value = nextId;
@@ -625,7 +625,7 @@
     markClean();
     updateNavButtons();
   }
-  
+
   function showMsg(message, color) {
     const msgEl = document.getElementById("msg");
     if (!message) {
@@ -642,7 +642,7 @@
       msgEl.classList.add("msg-error");
     }
   }
-  
+
   function nextRecord() {
     if (isDirty) {
       showUnsavedChangesDialog(
@@ -668,7 +668,7 @@
       showToast("No records available", "error");
       return;
     }
-    
+
     if (position === -1) {
       position = 0;
     } else if (position < roleData.length - 1) {
@@ -679,7 +679,7 @@
       showMsg("Showing new record entry form", "green");
       return;
     }
-    
+
     populateForm(roleData[position]);
     findClicked = true;
     const btnNew = document.getElementById("modeBtnNew");
@@ -692,7 +692,7 @@
     showMsg("", "");
     updateNavButtons();
   }
-  
+
   function prevRecord() {
     if (isDirty) {
       showUnsavedChangesDialog(
@@ -718,7 +718,7 @@
       showToast("No records available", "error");
       return;
     }
-    
+
     if (position === -1) {
       position = roleData.length - 1;
     } else if (position > 0) {
@@ -728,7 +728,7 @@
       showToast("No previous record found", "error");
       return;
     }
-    
+
     populateForm(roleData[position]);
     findClicked = true;
     const btnNew = document.getElementById("modeBtnNew");
@@ -741,12 +741,12 @@
     showMsg("", "");
     updateNavButtons();
   }
-  
+
   async function saveRecord() {
     const role_id = document.getElementById("role_id").value;
     const role_name = document.getElementById("role_name").value.trim();
     const description = document.getElementById("description").value.trim();
-    
+
     if (findClicked && !isDirty) {
       showToast("No changes to update", "info");
       showMsg("No changes to update", "blue");
@@ -754,24 +754,24 @@
     }
 
     let hasError = false;
-    
+
     if (role_name === "") {
       document.getElementById("role_name").classList.add("error-border");
       hasError = true;
     }
-    
+
     if (hasError) {
       showMsg("Please fill in all mandatory fields", "darkred");
       showToast("Required fields are missing", "error");
       document.getElementById("role_name").focus();
       return false;
     }
-    
+
     const body = {
       role_name: role_name,
       description: description
     };
-    
+
     try {
       let result;
       if (findClicked && role_id) {
@@ -779,7 +779,7 @@
       } else {
         result = await dbFetch('/mst_role', 'POST', body);
       }
-      
+
       if (result && result.success) {
         showToast(result.message || "Record saved successfully!", "success");
         await loadRoles();
@@ -793,30 +793,29 @@
     }
     return false;
   }
-  
-  function exitPage() {
-    if (isDirty) {
-      showUnsavedChangesDialog(
-        async () => {
-          const saved = await saveRecord();
-          if (saved) {
-            history.back();
-          }
-        },
-        () => {
-          markClean();
-          history.back();
-        }
-      );
-    } else {
-      history.back();
-    }
+
+  function goToLandingPage() {
+    window.location.href = '/';
   }
 
-  function showUnsavedChangesDialog(onSave, onDiscard) {
+  function exitPage() {
+    showUnsavedChangesDialog(
+      goToLandingPage,
+      () => {},
+      {
+        title: 'Confirm Exit',
+        message: 'Do you really want to exit? Clicking Yes will return to the landing page without saving.',
+        showCancel: false
+      }
+    );
+  }
+
+  function showUnsavedChangesDialog(onSave, onDiscard, options = {}) {
     const existing = document.getElementById('confirm-modal');
     if (existing) existing.remove();
-    
+    const dialogTitle = options.title || 'Unsaved Changes';
+    const dialogMessage = options.message || 'You have unsaved changes. Would you like to save them before moving on, discard them, or cancel?';
+    const showCancel = options.showCancel !== false;
     const modal = document.createElement('div');
     modal.id = 'confirm-modal';
     modal.style.position = 'fixed';
@@ -830,7 +829,7 @@
     modal.style.justifyContent = 'center';
     modal.style.zIndex = '9999';
     modal.style.fontFamily = "'Helvetica', 'Arial', sans-serif";
-    
+
     const box = document.createElement('div');
     box.style.backgroundColor = '#ffffff';
     box.style.padding = '30px';
@@ -841,27 +840,27 @@
     box.style.width = '90%';
     box.style.transform = 'scale(0.8)';
     box.style.transition = 'transform 0.2s ease-out';
-    
+
     const title = document.createElement('div');
-    title.innerText = 'Unsaved Changes';
+    title.innerText = dialogTitle;
     title.style.fontSize = '18px';
     title.style.fontWeight = '700';
     title.style.color = '#1e1b4b';
     title.style.marginBottom = '12px';
-    
+
     const msg = document.createElement('div');
-    msg.innerText = 'You have unsaved changes. Would you like to save them before moving on, discard them, or cancel?';
+    msg.innerText = dialogMessage;
     msg.style.fontSize = '14px';
     msg.style.color = '#4a5568';
     msg.style.marginBottom = '24px';
     msg.style.lineHeight = '1.5';
-    
+
     const btnGroup = document.createElement('div');
     btnGroup.style.display = 'flex';
     btnGroup.style.gap = '10px';
     btnGroup.style.justifyContent = 'center';
     btnGroup.style.flexWrap = 'wrap';
-    
+
     const saveBtn = document.createElement('button');
     saveBtn.innerText = 'Yes';
     saveBtn.style.backgroundColor = '#22c55e';
@@ -877,7 +876,7 @@
       modal.remove();
       await onSave();
     };
-    
+
     const discardBtn = document.createElement('button');
     discardBtn.innerText = 'No';
     discardBtn.style.backgroundColor = '#ef4444';
@@ -893,7 +892,7 @@
       modal.remove();
       onDiscard();
     };
-    
+
     const cancelBtn = document.createElement('button');
     cancelBtn.innerText = 'Cancel';
     cancelBtn.style.backgroundColor = '#cbd5e1';
@@ -908,17 +907,17 @@
     cancelBtn.onclick = () => {
       modal.remove();
     };
-    
+
     btnGroup.appendChild(saveBtn);
     btnGroup.appendChild(discardBtn);
-    btnGroup.appendChild(cancelBtn);
-    
+    if (showCancel) btnGroup.appendChild(cancelBtn);
+
     box.appendChild(title);
     box.appendChild(msg);
     box.appendChild(btnGroup);
     modal.appendChild(box);
     document.body.appendChild(modal);
-    
+
     setTimeout(() => {
       box.style.transform = 'scale(1)';
     }, 10);

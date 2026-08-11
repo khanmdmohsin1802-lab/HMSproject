@@ -589,7 +589,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (btnExitYes) {
         btnExitYes.addEventListener('click', () => {
             exitModal.classList.remove('active');
-            window.location.href = 'doctor_master.html';
+            window.location.href = 'http://localhost:3000/';
         });
     }
 

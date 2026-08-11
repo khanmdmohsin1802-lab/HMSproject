@@ -1,6 +1,8 @@
 
 let isDirty = false;
 let pendingAction = null;
+const LANDING_PAGE_URL = 'http://localhost:3000/';
+let pendingExit = false;
 
 window.onload = function () {
     setNewMode();
@@ -423,10 +425,21 @@ function fillForm(data) {
 
 }
 
-function showUnsavedModal(action) {
+function showUnsavedModal(action, options = {}) {
 
     pendingAction = action;
-    document.getElementById("unsavedModal").style.display = "flex";
+    pendingExit = options.exit === true;
+    const modal = document.getElementById("unsavedModal");
+    const title = modal.querySelector("h2");
+    const message = modal.querySelector("p");
+    const cancelBtn = document.getElementById("cancelBtn");
+
+    title.textContent = pendingExit ? "Confirm Exit" : "Unsaved Changes";
+    message.innerHTML = pendingExit
+        ? "Do you really want to exit?<br>Clicking Yes will return to the landing page without saving."
+        : "You have unsaved changes.<br>Do you want to save them before leaving?";
+    cancelBtn.style.display = pendingExit ? "none" : "";
+    modal.style.display = "flex";
 
 }
 
@@ -542,6 +555,13 @@ document.getElementById("nextBtn").addEventListener("click", () => {
 
 document.getElementById("noBtn").onclick = () => {
 
+    if (pendingExit) {
+        closeUnsavedModal();
+        pendingAction = null;
+        pendingExit = false;
+        return;
+    }
+
     isDirty = false;
     closeUnsavedModal();
     if (pendingAction) {
@@ -555,9 +575,18 @@ document.getElementById("cancelBtn").onclick = () => {
     // isDirty=false;
     closeUnsavedModal();
     pendingAction = null;
+    pendingExit = false;
 };
 
 document.getElementById("yesBtn").onclick = async () => {
+
+    if (pendingExit) {
+        closeUnsavedModal();
+        if (pendingAction) pendingAction();
+        pendingAction = null;
+        pendingExit = false;
+        return;
+    }
 
     const success = await updateWard();
 
@@ -572,6 +601,10 @@ document.getElementById("yesBtn").onclick = async () => {
 
 };
 
-
+document.querySelector(".exit-btn").addEventListener("click", () => {
+    showUnsavedModal(() => {
+        window.location.href = LANDING_PAGE_URL;
+    }, { exit: true });
+});
 
 

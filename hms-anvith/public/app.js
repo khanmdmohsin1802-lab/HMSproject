@@ -1,4 +1,7 @@
 
+const LANDING_PAGE_URL = 'http://localhost:3000/';
+var pendingExit = false;
+
 async function loadLOV(type, selectId, placeholder) 
 {
     try 
@@ -231,6 +234,14 @@ document.addEventListener('click', function(e) {
 var pendingNavAction = null;
 
 document.getElementById('unsaved_save_btn').addEventListener('click', async function() {
+    if (pendingExit) {
+        document.getElementById('unsaved_modal').close();
+        if (pendingNavAction) await pendingNavAction();
+        pendingNavAction = null;
+        pendingExit = false;
+        return;
+    }
+
     var saved = await submitForm();
     document.getElementById('unsaved_modal').close();
     if (saved && pendingNavAction) {
@@ -241,6 +252,13 @@ document.getElementById('unsaved_save_btn').addEventListener('click', async func
 
 
 document.getElementById('unsaved_discard_btn').addEventListener('click', async function() {
+    if (pendingExit) {
+        document.getElementById('unsaved_modal').close();
+        pendingNavAction = null;
+        pendingExit = false;
+        return;
+    }
+
     document.getElementById('unsaved_modal').close();
     if (pendingNavAction) {
         await pendingNavAction();
@@ -253,6 +271,7 @@ document.getElementById('unsaved_cancel_btn').addEventListener('click', function
     document.getElementById('unsaved_modal').close();
 
     pendingNavAction = null;
+    pendingExit = false;
 });
 
 function isUpdateMode() 
@@ -289,9 +308,16 @@ function clearValidationErrors() {
     });
 }
 
-function showUnsavedDialog(action) {
+function showUnsavedDialog(action, options) {
     pendingNavAction = action;
-    document.getElementById('unsaved_modal').showModal();
+    pendingExit = options && options.exit === true;
+    var modal = document.getElementById('unsaved_modal');
+    modal.querySelector('h3').innerText = pendingExit ? 'Confirm Exit' : 'Unsaved Changes';
+    modal.querySelector('p').innerText = pendingExit
+        ? 'Do you really want to exit? Clicking Yes will return to the landing page without saving.'
+        : 'You have unsaved changes. Save before moving on?';
+    document.getElementById('unsaved_cancel_btn').style.display = pendingExit ? 'none' : '';
+    modal.showModal();
 }
 
 function switchToSearchMode() {
@@ -570,7 +596,11 @@ async function doPrev() {
     }
 }
 
-document.getElementById('exit_btn').addEventListener('click', function() {});
+document.getElementById('exit_btn').addEventListener('click', function() {
+    showUnsavedDialog(function() {
+        window.location.href = LANDING_PAGE_URL;
+    }, { exit: true });
+});
 
 async function submitForm() {
     var uhidField      = document.getElementById('uhid');

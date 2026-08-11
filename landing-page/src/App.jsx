@@ -55,6 +55,19 @@ function App() {
     }
   ];
 
+  const transactionEntryLinks = [
+    {
+      href: 'http://localhost:8000/admission',
+      title: 'Admission',
+      subtitle: 'Inpatient admission details',
+    },
+    {
+      href: 'http://localhost:8000/ipd-order',
+      title: 'Lab Order',
+      subtitle: 'IPD laboratory orders',
+    }
+  ];
+
   const handleExit = () => {
     window.close();
   };
@@ -64,7 +77,7 @@ function App() {
       <header className="top-header">
         <div className="header-content">
           <h1 className="main-title">HOSPITAL MANAGEMENT SYSTEM</h1>
-          <p className="sub-title">Master Data Management System</p>
+          <p className="sub-title">Master & Transaction Data Management System</p>
         </div>
         <button className="exit-btn" onClick={handleExit}>Exit</button>
       </header>
@@ -78,6 +91,21 @@ function App() {
           </div>
           <div className="card-list">
             {masterEntryLinks.map((link, index) => (
+              <a key={index} href={link.href} className="card">
+                <div className="card-title">{link.title}</div>
+                <div className="card-subtitle">{link.subtitle}</div>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        {/* Transaction Entry Column */}
+        <div className="column">
+          <div className="column-header transaction-entry">
+            TRANSACTION ENTRY
+          </div>
+          <div className="card-list">
+            {transactionEntryLinks.map((link, index) => (
               <a key={index} href={link.href} className="card">
                 <div className="card-title">{link.title}</div>
                 <div className="card-subtitle">{link.subtitle}</div>

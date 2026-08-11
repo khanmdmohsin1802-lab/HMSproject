@@ -565,7 +565,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     btnExitYes.addEventListener('click', () => {
         exitModal.classList.remove('active');
-        setMode('NEW');
+        window.location.href = 'http://localhost:3000/';
     });
 
     await loadDepartmentsLOV();
