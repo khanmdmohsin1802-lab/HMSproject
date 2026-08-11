@@ -18,7 +18,7 @@ initDB();
 // We mount each sub-project's static directory to the root.
 // Note: To avoid CSS conflicts, ensure CSS files are named uniquely 
 // (e.g., mohsin-style.css, anvith-style.css) and updated in HTML.
-app.use(express.static(path.join(__dirname, 'landing-page')));
+app.use(express.static(path.join(__dirname, 'landing-page/dist')));
 app.use(express.static(path.join(__dirname, 'hms-mohsin')));  // HTMLs live directly in hms-mohsin/
 app.use(express.static(path.join(__dirname, 'hms-anvith/public')));
 app.use(express.static(path.join(__dirname, 'hms-sumit/forms'))); // Sumit used 'forms' folder for static assets

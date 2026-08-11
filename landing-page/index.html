@@ -1,83 +1,14 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>HOSPITAL MANAGEMENT SYSTEM</title>
-    <link rel="stylesheet" href="landing-style.css">
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-</head>
-<body>
-    <header class="top-header">
-        <div class="header-content">
-            <h1 class="main-title">HOSPITAL MANAGEMENT SYSTEM</h1>
-            <p class="sub-title">Master Data Management System</p>
-        </div>
-        <button class="exit-btn">Exit</button>
-    </header>
-    <div class="accent-line"></div>
-
-    <main class="main-container">
-        <!-- Master Entry Column -->
-        <div class="column">
-            <div class="column-header master-entry">
-                MASTER ENTRY
-            </div>
-            <div class="card-list">
-                
-                <a href="patient.html" class="card">
-                    <div class="card-title">Patient</div>
-                    <div class="card-subtitle">Patient demographic details</div>
-                </a>
-
-                <a href="doctor_master.html" class="card">
-                    <div class="card-title">Doctor</div>
-                    <div class="card-subtitle">Doctor profiles & specialization</div>
-                </a>
-
-                <a href="medicine.html" class="card">
-                    <div class="card-title">Medicine</div>
-                    <div class="card-subtitle">Medicine inventory master</div>
-                </a>
-
-                <a href="staff_master.html" class="card">
-                    <div class="card-title">Staff</div>
-                    <div class="card-subtitle">Hospital personnel profiles</div>
-                </a>
-
-                <a href="forms/role.html" class="card">
-                    <div class="card-title">Role</div>
-                    <div class="card-subtitle">System roles and access</div>
-                </a>
-
-                <a href="forms/department.html" class="card">
-                    <div class="card-title">Department</div>
-                    <div class="card-subtitle">Hospital departments</div>
-                </a>
-
-                <a href="forms/insurance.html" class="card">
-                    <div class="card-title">Insurance</div>
-                    <div class="card-subtitle">Insurance provider details</div>
-                </a>
-
-                <a href="bed.html" class="card">
-                    <div class="card-title">Bed</div>
-                    <div class="card-subtitle">Bed allocation & tracking</div>
-                </a>
-
-                <a href="ward.html" class="card">
-                    <div class="card-title">Ward</div>
-                    <div class="card-subtitle">Ward and room management</div>
-                </a>
-
-                <a href="lab_test.html" class="card">
-                    <div class="card-title">Lab Test</div>
-                    <div class="card-subtitle">Laboratory test configurations</div>
-                </a>
-
-            </div>
-        </div>
-    </main>
-
-</body>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>
