@@ -20,18 +20,18 @@ document.querySelectorAll(".help-icon").forEach(icon => {
 
         title.textContent = this.dataset.title;
         text.textContent = this.dataset.help;
-        modal.style.display = "block";
+        modal.classList.add("active");
     });
 
 });
 
 document.getElementById("closeHelp").onclick = function () {
-    modal.style.display = "none";
+    modal.classList.remove("active");
 };
 
 window.onclick = function (e) {
     if (e.target === modal) {
-        modal.style.display = "none";
+        modal.classList.remove("active");
     }
 
 };
@@ -691,12 +691,12 @@ function showUnsavedModal(action, options = {}) {
         ? "Do you really want to exit?<br>Clicking Yes will return to the landing page without saving."
         : "You have unsaved changes.<br>Do you want to save them before leaving?";
     cancelBtn.style.display = pendingExit ? "none" : "";
-    modal.style.display = "flex";
+    modal.classList.add("active");
 
 }
 
 function closeUnsavedModal() {
-    document.getElementById("unsavedModal").style.display = "none";
+    document.getElementById("unsavedModal").classList.remove("active");
 }
 
 
